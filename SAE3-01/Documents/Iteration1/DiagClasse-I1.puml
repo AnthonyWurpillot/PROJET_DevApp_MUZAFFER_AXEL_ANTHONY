@@ -1,6 +1,5 @@
 @startuml
 title Itération 1 - Modèle UML et introspection
-skinparam classAttributeIconSize 0
 
 
     class ModeleDiagramme {
@@ -15,11 +14,14 @@ skinparam classAttributeIconSize 0
         - package : String
         - type : String
         - membres : List<MembreUML>
+        + ajouterMembre(membre : MembreUML) : void
     }
 
     class RelationUML {
         - type : String
         - cardinalite : String
+        - source : ClasseUML
+        - cible : ClasseUML
     }
 
     abstract class MembreUML {
@@ -48,16 +50,18 @@ skinparam classAttributeIconSize 0
     }
 
     class FabriqueIntrospection {
-        + creerClasse() : ClasseUML
-        + creerAttribut() : AttributUML
-        + creerMethode() : MethodeUML
-        + creerConstructeur() : ConstructeurUML
-        + creerRelations() : List<RelationUML>
+        + creerClasse(classe : Class) : ClasseUML
+        + creerAttribut(field : Field) : AttributUML
+        + creerMethode(method : Method) : MethodeUML
+        + creerConstructeur(constructeur : Constructor) : ConstructeurUML
+        + creerRelations(classes : List<Class>) : List<RelationUML>
     }
+
 
 ModeleDiagramme "1" --> "0..*" ClasseUML
 ModeleDiagramme "1" --> "0..*" RelationUML
-ClasseUML "1" --> "0..*" MembreUML
+
+ClasseUML "1" *-- "0..*" MembreUML
 
 MembreUML <|-- AttributUML
 MembreUML <|-- MethodeUML
@@ -76,4 +80,3 @@ FabriqueIntrospection ..> ConstructeurUML : crée
 FabriqueIntrospection ..> RelationUML : crée
 
 @enduml
-

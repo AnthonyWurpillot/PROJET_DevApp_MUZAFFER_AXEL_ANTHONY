@@ -1,3 +1,4 @@
+
 @startuml
 title DSS - Importer un package Java
 
@@ -7,17 +8,43 @@ participant "FabriqueIntrospection" as Fabrique
 participant "ModeleDiagramme" as Modele
 
 Utilisateur -> Analyseur : analyserPackage(chemin)
+activate Analyseur
 
-Analyseur -> Fabrique : analyserClasses(chemin)
-Fabrique --> Analyseur : classes et relations UML
+loop Pour chaque classe détectée
+    Analyseur -> Analyseur : récupérer les informations par réflexion
 
-Analyseur -> Modele : ajouterClasse()
-Analyseur -> Modele : ajouterRelation()
+    Analyseur -> Fabrique : creerClasse(classe)
+    activate Fabrique
 
-alt Package valide
-    Analyseur --> Utilisateur : analyse terminée
-else Package vide ou invalide
-    Analyseur --> Utilisateur : afficher erreur
+    Fabrique --> Analyseur : ClasseUML créée
+    deactivate Fabrique
+
+    loop Pour chaque Field détecté
+        Analyseur -> Fabrique : creerAttribut(field)
+        Fabrique --> Analyseur : AttributUML créé
+    end
+
+    loop Pour chaque Method détectée
+        Analyseur -> Fabrique : creerMethode(method)
+        Fabrique --> Analyseur : MethodeUML créée
+    end
+
+    loop Pour chaque Constructor détecté
+        Analyseur -> Fabrique : creerConstructeur(constructor)
+        Fabrique --> Analyseur : ConstructeurUML créé
+    end
+
+    Analyseur -> Modele : ajouterClasse(c)
 end
+
+Analyseur -> Fabrique : creerRelations(classes)
+Fabrique --> Analyseur : Liste de RelationUML
+
+loop Pour chaque relation
+    Analyseur -> Modele : ajouterRelation(r)
+end
+
+Analyseur --> Utilisateur : Analyse terminée
+deactivate Analyseur
 
 @enduml
