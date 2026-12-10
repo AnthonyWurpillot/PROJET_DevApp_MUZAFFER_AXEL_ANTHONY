@@ -1,63 +1,92 @@
+
 @startuml
 title Itération 1 - Modèle UML et introspection
 
+' Modèle
+class ModeleDiagramme {
+    - classes : List<ClasseUML>
+    - relations : List<RelationUML>
+    - observateurs : List<Observateur>
+    + ajouterClasse(c : ClasseUML) : void
+    + ajouterRelation(r : RelationUML) : void
+    + ajouterObservateur(o : Observateur) : void
+    + supprimerObservateur(o : Observateur) : void
+    + notifierObservateurs() : void
+}
 
-    class ModeleDiagramme {
-        - classes : List<ClasseUML>
-        - relations : List<RelationUML>
-        + ajouterClasse(c : ClasseUML) : void
-        + ajouterRelation(r : RelationUML) : void
-    }
+class ClasseUML {
+    - nom : String
+    - package : String
+    - type : String
+    - membres : List<MembreUML>
+    + ajouterMembre(membre : MembreUML) : void
+}
 
-    class ClasseUML {
-        - nom : String
-        - package : String
-        - type : String
-        - membres : List<MembreUML>
-        + ajouterMembre(membre : MembreUML) : void
-    }
+class RelationUML {
+    - type : String
+    - cardinalite : String
+    - source : ClasseUML
+    - cible : ClasseUML
+}
 
-    class RelationUML {
-        - type : String
-        - cardinalite : String
-        - source : ClasseUML
-        - cible : ClasseUML
-    }
+abstract class MembreUML {
+    - nom : String
+    - visibilite : String
+}
 
-    abstract class MembreUML {
-        - nom : String
-        - visibilite : String
-    }
+class AttributUML {
+    - type : String
+}
 
-    class AttributUML {
-        - type : String
-    }
+class MethodeUML {
+    - typeRetour : String
+    - parametres : List<String>
+}
 
-    class MethodeUML {
-        - typeRetour : String
-        - parametres : List<String>
-    }
+class ConstructeurUML {
+    - parametres : List<String>
+}
 
-    class ConstructeurUML {
-        - parametres : List<String>
-    }
+' Introspection
+class AnalyseurPackage {
+    + analyserPackage(chemin : String) : ModeleDiagramme
+}
 
+class FabriqueIntrospection {
+    + creerClasse(classe : Class) : ClasseUML
+    + creerAttribut(field : Field) : AttributUML
+    + creerMethode(method : Method) : MethodeUML
+    + creerConstructeur(constructeur : Constructor) : ConstructeurUML
+    + creerRelations(classes : List<Class>) : List<RelationUML>
+}
 
+' Interfaces Observateur
+interface Sujet {
+    + ajouterObservateur(o : Observateur) : void
+    + supprimerObservateur(o : Observateur) : void
+    + notifierObservateurs() : void
+}
 
+interface Observateur {
+    + actualiser() : void
+}
 
-    class AnalyseurPackage {
-        + analyserPackage(chemin : String) : ModeleDiagramme
-    }
+' Vue
+class VueConsole {
+    + demanderCheminPackage() : String
+    + afficherMessage(message : String) : void
+    + actualiser() : void
+}
 
-    class FabriqueIntrospection {
-        + creerClasse(classe : Class) : ClasseUML
-        + creerAttribut(field : Field) : AttributUML
-        + creerMethode(method : Method) : MethodeUML
-        + creerConstructeur(constructeur : Constructor) : ConstructeurUML
-        + creerRelations(classes : List<Class>) : List<RelationUML>
-    }
+' Contrôleur temporaire
+class ControleurDiagramme {
+    - vue : VueConsole
+    - analyseur : AnalyseurPackage
+    + lancerApplication() : void
+    + importerPackage() : void
+}
 
-
+' Relations du modèle
 ModeleDiagramme "1" --> "0..*" ClasseUML
 ModeleDiagramme "1" --> "0..*" RelationUML
 
@@ -70,6 +99,7 @@ MembreUML <|-- ConstructeurUML
 RelationUML --> "1" ClasseUML : source
 RelationUML --> "1" ClasseUML : cible
 
+' Introspection
 AnalyseurPackage --> FabriqueIntrospection : utilise
 AnalyseurPackage --> ModeleDiagramme : alimente
 
@@ -78,5 +108,15 @@ FabriqueIntrospection ..> AttributUML : crée
 FabriqueIntrospection ..> MethodeUML : crée
 FabriqueIntrospection ..> ConstructeurUML : crée
 FabriqueIntrospection ..> RelationUML : crée
+
+' Patron Observateur
+ModeleDiagramme ..|> Sujet
+VueConsole ..|> Observateur
+ModeleDiagramme "1" --> "0..*" Observateur : observateurs
+
+' MVC
+ControleurDiagramme --> VueConsole : utilise
+ControleurDiagramme --> ModeleDiagramme : manipule
+ControleurDiagramme --> AnalyseurPackage : utilise
 
 @enduml
