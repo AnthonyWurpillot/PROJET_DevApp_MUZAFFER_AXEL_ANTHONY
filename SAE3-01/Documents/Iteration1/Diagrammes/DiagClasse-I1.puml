@@ -76,8 +76,6 @@ interface Observateur {
 
 ' Vue
 class VueConsole {
-    + demanderCheminPackage() : String
-    + afficherMessage(message : String) : void
     + actualiser() : void
 }
 
@@ -85,7 +83,6 @@ class VueConsole {
 class ControleurDiagramme {
     - vue : VueConsole
     - analyseur : AnalyseurPackage
-    + lancerApplication() : void
     + importerPackage() : void
 }
 
