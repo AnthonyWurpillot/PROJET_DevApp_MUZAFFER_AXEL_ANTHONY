@@ -58,6 +58,9 @@ class FabriqueIntrospection {
     + creerMethode(method : Method) : MethodeUML
     + creerConstructeur(constructeur : Constructor) : ConstructeurUML
     + creerRelations(classes : List<Class>) : List<RelationUML>
+    - getTypeClasse(c : Class) : String
+    - getVisibilite(acces : int) : String
+    - getParametres(typesParametres : Class[]) : List<String>
 }
 
 ' Interfaces Observateur
