@@ -1,6 +1,6 @@
-# Itération 1 – Introspection et modèle UML
+Itération 1 – Introspection, MVC et classes UML
 
-## Fonctionnalités développées
+Fonctionnalités développées :
 
 F1 – Importation par introspection :Charger un package ou un dossier de classes compilées (.class)
  et extraire automatiquement les classes, interfaces, classes abstraites,
@@ -9,7 +9,7 @@ F1 – Importation par introspection :Charger un package ou un dossier de classe
 Modèle UML : Mettre en place les classes permettant de représenter les classes Java,
 leurs membres et leurs relations dans un modèle de diagramme UML.
 
-## Cas d'utilisation développés
+Cas d'utilisation développés :
 
 CU1 – Importer un package / dossier Java :
 

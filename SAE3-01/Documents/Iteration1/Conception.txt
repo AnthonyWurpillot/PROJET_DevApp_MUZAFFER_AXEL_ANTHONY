@@ -1,0 +1,4 @@
+- Patron Fabrique : utilisé pour créer les classes, attributs, méthodes, constructeurs et relations ; à partir de AnalyseurPackage qui appellera chacune de ses méthodes.
+
+- Architecture MVC : Ajout de Modèle, d'un contrôleur temporaire et d'une vue console.
+
