@@ -1,0 +1,20 @@
+# Itération 1 – Introspection et modèle UML
+
+## Fonctionnalités développées
+
+F1 – Importation par introspection :Charger un package ou un dossier de classes compilées (.class)
+ et extraire automatiquement les classes, interfaces, classes abstraites,
+ attributs, constructeurs, méthodes ainsi que leurs modificateurs et leurs relations.
+
+Modèle UML : Mettre en place les classes permettant de représenter les classes Java,
+leurs membres et leurs relations dans un modèle de diagramme UML.
+
+## Cas d'utilisation développés
+
+CU1 – Importer un package / dossier Java :
+
+L'utilisateur sélectionne un dossier contenant des fichiers compilés (.class).
+Le système les analyse par introspection pour extraire les classes, leurs membres et leurs liens.
+
+Si le dossier est vide ou invalide, une alerte s'affiche.
+

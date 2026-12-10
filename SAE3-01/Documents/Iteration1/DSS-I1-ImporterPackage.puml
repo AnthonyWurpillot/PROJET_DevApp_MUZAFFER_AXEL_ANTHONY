@@ -1,0 +1,23 @@
+@startuml
+title DSS - Importer un package Java
+
+actor Utilisateur
+participant "AnalyseurPackage" as Analyseur
+participant "FabriqueIntrospection" as Fabrique
+participant "ModeleDiagramme" as Modele
+
+Utilisateur -> Analyseur : analyserPackage(chemin)
+
+Analyseur -> Fabrique : analyserClasses(chemin)
+Fabrique --> Analyseur : classes et relations UML
+
+Analyseur -> Modele : ajouterClasse()
+Analyseur -> Modele : ajouterRelation()
+
+alt Package valide
+    Analyseur --> Utilisateur : analyse terminée
+else Package vide ou invalide
+    Analyseur --> Utilisateur : afficher erreur
+end
+
+@enduml

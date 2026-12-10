@@ -1,0 +1,79 @@
+@startuml
+title Itération 1 - Modèle UML et introspection
+skinparam classAttributeIconSize 0
+
+
+    class ModeleDiagramme {
+        - classes : List<ClasseUML>
+        - relations : List<RelationUML>
+        + ajouterClasse(c : ClasseUML) : void
+        + ajouterRelation(r : RelationUML) : void
+    }
+
+    class ClasseUML {
+        - nom : String
+        - package : String
+        - type : String
+        - membres : List<MembreUML>
+    }
+
+    class RelationUML {
+        - type : String
+        - cardinalite : String
+    }
+
+    abstract class MembreUML {
+        - nom : String
+        - visibilite : String
+    }
+
+    class AttributUML {
+        - type : String
+    }
+
+    class MethodeUML {
+        - typeRetour : String
+        - parametres : List<String>
+    }
+
+    class ConstructeurUML {
+        - parametres : List<String>
+    }
+
+
+
+
+    class AnalyseurPackage {
+        + analyserPackage(chemin : String) : ModeleDiagramme
+    }
+
+    class FabriqueIntrospection {
+        + creerClasse() : ClasseUML
+        + creerAttribut() : AttributUML
+        + creerMethode() : MethodeUML
+        + creerConstructeur() : ConstructeurUML
+        + creerRelations() : List<RelationUML>
+    }
+
+ModeleDiagramme "1" --> "0..*" ClasseUML
+ModeleDiagramme "1" --> "0..*" RelationUML
+ClasseUML "1" --> "0..*" MembreUML
+
+MembreUML <|-- AttributUML
+MembreUML <|-- MethodeUML
+MembreUML <|-- ConstructeurUML
+
+RelationUML --> "1" ClasseUML : source
+RelationUML --> "1" ClasseUML : cible
+
+AnalyseurPackage --> FabriqueIntrospection : utilise
+AnalyseurPackage --> ModeleDiagramme : alimente
+
+FabriqueIntrospection ..> ClasseUML : crée
+FabriqueIntrospection ..> AttributUML : crée
+FabriqueIntrospection ..> MethodeUML : crée
+FabriqueIntrospection ..> ConstructeurUML : crée
+FabriqueIntrospection ..> RelationUML : crée
+
+@enduml
+

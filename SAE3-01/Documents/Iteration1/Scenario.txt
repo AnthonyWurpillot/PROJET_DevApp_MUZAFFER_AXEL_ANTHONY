@@ -1,0 +1,18 @@
+CU1 – Importer un package Java
+Acteur principal : Utilisateur
+Description : Permet à l'utilisateur d'importer un dossier contenant les fichiers .class d'un package Java afin d'en récupérer les informations.
+
+Préconditions :
+L'application est ouverte.
+Un dossier contenant des fichiers .class est disponible.
+
+Scénario normal :
+L'utilisateur clique sur le bouton Importer package.
+Il sélectionne le dossier contenant les fichiers .class.
+Le système utilise l’introspection Java pour analyser les fichiers.
+Le système récupère les classes, attributs, méthodes, constructeurs et relations des fichiers importés.
+Le système fait apparaître les classes détectées dans la liste latérale.
+
+Scénarios alternatifs :
+A1 : Le dossier ne contient aucun fichier exploitable. Le système affiche un message d'information.
+A2 : Le dossier est inaccessible ou invalide. Le système affiche un message d'erreur et demande à l'utilisateur de sélectionner un autre dossier.
