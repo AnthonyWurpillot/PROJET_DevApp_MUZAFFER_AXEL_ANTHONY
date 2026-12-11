@@ -20,3 +20,28 @@ Bilan de l'itération 1 – MVC + classes UML
   Modifications de conception :
 
   - Ajout de la vueConsole, d'un controleurDiagramme
+
+
+ Bilan de l'itération 1 – FabriqueIntrospection & FabriqueIntrospectionTest
+
+ Travail réalisé :
+
+     Développement de FabriqueIntrospection pour transformer les classes Java en objets du modèle UML (ClasseUML, AttributUML, MethodeUML, ConstructeurUML, RelationUML).
+
+     Récupération des visibilités, types, paramètres et relations (héritage et association) entre les classes du projet.
+
+     Écriture et validation de 7 tests unitaires dans FabriqueIntrospectionTest sous Maven.
+
+ Cohérence avec l'analyse :
+
+     Les méthodes publiques prévues dans l'analyse correspondent au code.
+
+     Modifications : Ajout de 3 méthodes privées (getTypeClasse, getVisibilite, getParametres) pour éviter de répéter du code, et ajout de FabriqueIntrospectionTest au diagramme de classes.
+
+ Difficultés rencontrées :
+
+     Compréhension des notions d'introspection Java (Class<?>, Field, Method, Constructor, Modifier) et de leurs exceptions (NoSuchFieldException).
+
+     Filtrage des relations pour ignorer les types de base Java (String, int, Object) et ne garder que les classes du projet.
+
+     Configuration de Maven pour lancer les tests JUnit avec module-info.java.
