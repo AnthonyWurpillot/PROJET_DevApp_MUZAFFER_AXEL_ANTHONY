@@ -11,3 +11,12 @@ Bilan de l'itération 1 – AnalyseurPackage
   Difficultés rencontrées :
   - Gestion des chemins et des sous-dossiers.
   - Conversion des chemins en noms de classes.
+
+Bilan de l'itération 1 – MVC + classes UML
+  Travail réalisé :
+  - Ajout des classes UML (ClasseUML, RelationUML, etc.)
+  - Intégration de l'archi MVC
+  
+  Modifications de conception :
+
+  - Ajout de la vueConsole, d'un controleurDiagramme

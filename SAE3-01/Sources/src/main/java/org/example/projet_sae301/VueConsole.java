@@ -1,8 +1,6 @@
 package org.example.projet_sae301;
 
 public class VueConsole implements Observateur {
-
-    private ModeleDiagramme modele;
     
     public VueConsole() {
         //Rien car pas de JavaFX pour l'instant
