@@ -1,0 +1,122 @@
+
+@startuml
+
+class ModeleDiagramme {
+    - classes : List<ClasseUML>
+    - relations : List<RelationUML>
+    - observateurs : List<Observateur>
+    + ajouterClasse(c : ClasseUML) : void
+    + ajouterRelation(r : RelationUML) : void
+    + ajouterObservateur(o : Observateur) : void
+    + supprimerObservateur(o : Observateur) : void
+    + notifierObservateurs() : void
+}
+
+class ClasseUML {
+    - nom : String
+    - package : String
+    - type : String
+    + ajouterMembre(membre : MembreUML) : void
+}
+
+class RelationUML {
+    - type : String
+    - cardinalite : String
+    - source : ClasseUML
+    - cible : ClasseUML
+}
+
+abstract class MembreUML {
+    - nom : String
+    - visibilite : String
+}
+
+class AttributUML {
+    - type : String
+}
+
+class MethodeUML {
+    - typeRetour : String
+    - parametres : List<String>
+}
+
+class ConstructeurUML {
+    - parametres : List<String>
+}
+
+class AnalyseurPackage {
+    - recupererFichiersClass(dossier : File) : List<File>
+    + analyserPackage(chemin : String) : ModeleDiagramme
+}
+
+class FabriqueIntrospection {
+    + creerClasse(classe : Class) : ClasseUML
+    + creerAttribut(field : Field) : AttributUML
+    + creerMethode(method : Method) : MethodeUML
+    + creerConstructeur(constructeur : Constructor) : ConstructeurUML
+    + creerRelations(classe : Class, classesChargees : Map<String, ClasseUML>) : List<RelationUML>
+    - getTypeClasse(c : Class) : String
+    - getVisibilite(acces : int) : String
+    - getParametres(typesParametres : Class[]) : List<String>
+}
+
+interface Sujet {
+    + ajouterObservateur(o : Observateur) : void
+    + supprimerObservateur(o : Observateur) : void
+    + notifierObservateurs() : void
+}
+
+interface Observateur {
+    + actualiser() : void
+}
+
+class VueFenetrePrincipale {
+    + actualiser() : void
+}
+
+class VueZoneDessin {
+    + actualiser() : void
+}
+
+class VueExplorateur {
+    + actualiser() : void
+}
+
+class ControleurDiagramme {
+    - analyseur : AnalyseurPackage
+    + importerPackage() : void
+}
+
+ModeleDiagramme "1" --> "0..*" ClasseUML
+ModeleDiagramme "1" --> "0..*" RelationUML
+
+ClasseUML "1" *-- "0..*" MembreUML
+
+MembreUML <|-- AttributUML
+MembreUML <|-- MethodeUML
+MembreUML <|-- ConstructeurUML
+
+RelationUML --> "1" ClasseUML : cible
+RelationUML --> "1" ClasseUML : source
+
+AnalyseurPackage --> FabriqueIntrospection : utilise
+AnalyseurPackage --> ModeleDiagramme : alimente
+
+FabriqueIntrospection ..> ClasseUML : crée
+FabriqueIntrospection ..> AttributUML : crée
+FabriqueIntrospection ..> MethodeUML : crée
+FabriqueIntrospection ..> ConstructeurUML : crée
+FabriqueIntrospection ..> RelationUML : crée
+
+ModeleDiagramme ..|> Sujet
+
+VueFenetrePrincipale ..|> Observateur
+VueZoneDessin ..|> Observateur
+VueExplorateur ..|> Observateur
+
+ModeleDiagramme "1" --> "0..*" Observateur : observateurs
+
+ControleurDiagramme --> ModeleDiagramme : manipule
+ControleurDiagramme --> AnalyseurPackage : utilise
+
+@enduml
