@@ -47,19 +47,17 @@ public class AnalyseurPackage {
     public ModeleDiagramme analyserPackage(String chemin) {
 
         try {
-            // 1. Créer un nouveau ModeleDiagramme
-            //ModeleDiagramme modele = new ModeleDiagramme();
 
-            // 2. Recuperer le dossier à analyser
+            // 1. Recuperer le dossier à analyser
             File dossier = new File(chemin);
 
-            // 3. Recuperer les .class
+            // 2. Recuperer les .class
             List<File> fichiers = recupererFichiersClass(dossier);
 
-            // 4. Liste des classes Java récupérées
+            // 3. Liste des classes Java récupérées
             List<Class<?>> classes = new ArrayList<>();
 
-            // 5. Charger les classes java
+            // 4. Charger les classes java
             for (File fichier : fichiers) {
                 // Recuperer le nom de la classe
                 String cheminComplet = fichier.getAbsolutePath();
@@ -78,7 +76,7 @@ public class AnalyseurPackage {
                 classes.add(classe);
             }
 
-            // 6. Transformer les classes Java en objets UML
+            // 5. Transformer les classes Java en objets UML
             for (Class<?> classe : classes) {
 
                 ClasseUML classeUML = fabrique.creerClasse(classe);
@@ -86,14 +84,14 @@ public class AnalyseurPackage {
                 modele.ajouterClasse(classeUML);
             }
 
-            // 7. Créer les relations entre les classes
+            // 6. Créer les relations entre les classes
             Map<String, ClasseUML> classesChargees = new HashMap<>();
 
             for (ClasseUML classe : modele.getClasses()) {
                 classesChargees.put(classe.getNom(), classe);
             }
 
-            // 8. Ajouter les relations au modèle
+            // 7. Ajouter les relations au modèle
             for (Class<?> classe : classes) {
                 List<RelationUML> relations =
                         fabrique.creerRelations(classe, classesChargees);
