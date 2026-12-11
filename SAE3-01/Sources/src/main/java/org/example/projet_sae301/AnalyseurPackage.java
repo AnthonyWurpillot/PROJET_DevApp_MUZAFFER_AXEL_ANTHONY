@@ -12,9 +12,11 @@ public class AnalyseurPackage {
 
     // Attribut permettant de créer les objets UML
     private FabriqueIntrospection fabrique;
+    private ModeleDiagramme modele;
 
-    public AnalyseurPackage() {
+    public AnalyseurPackage(ModeleDiagramme modele) {
         this.fabrique = new FabriqueIntrospection();
+        this.modele = modele;
     }
 
     //  Récupérer la liste des classes du package
@@ -39,7 +41,6 @@ public class AnalyseurPackage {
                 }
             }
         }
-
         return fichiers;
     }
 
@@ -47,7 +48,7 @@ public class AnalyseurPackage {
 
         try {
             // 1. Créer un nouveau ModeleDiagramme
-            ModeleDiagramme modele = new ModeleDiagramme();
+            //ModeleDiagramme modele = new ModeleDiagramme();
 
             // 2. Recuperer le dossier à analyser
             File dossier = new File(chemin);

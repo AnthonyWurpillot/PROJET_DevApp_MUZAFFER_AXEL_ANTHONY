@@ -30,7 +30,7 @@ public class ModeleDiagramme implements Sujet{
 
     public void notifierObservateurs(){
         for(Observateur o : observateurs){
-            o.actualiser();
+            o.actualiser(this);
         }
     }
     

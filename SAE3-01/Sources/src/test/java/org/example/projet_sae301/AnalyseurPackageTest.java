@@ -12,9 +12,10 @@ public class AnalyseurPackageTest {
 
         File dossier = new File("target/classes");
 
-        AnalyseurPackage analyseur = new AnalyseurPackage();
+        ModeleDiagramme modele = new ModeleDiagramme();
+        AnalyseurPackage analyseur = new AnalyseurPackage(modele);
 
-        ModeleDiagramme modele = analyseur.analyserPackage(dossier.getAbsolutePath());
+        analyseur.analyserPackage(dossier.getAbsolutePath());
 
         assertNotNull(modele);
 

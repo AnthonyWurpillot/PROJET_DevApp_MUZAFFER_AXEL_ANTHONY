@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Map;
 
 public class FabriqueIntrospection {
-    public ClasseUML creerClasse(Class c) {
+    public ClasseUML creerClasse(Class<?> c) {
         String nom = c.getName();
         String packageName = "";
         if (c.getPackage() != null) {
@@ -23,8 +23,8 @@ public class FabriqueIntrospection {
             classeUML.ajouterMembre(creerAttribut(f));
         }
 
-        Constructor[] constructeurs = c.getDeclaredConstructors();
-        for (Constructor cons : constructeurs) {
+        Constructor<?>[] constructeurs = c.getDeclaredConstructors();
+        for (Constructor<?> cons : constructeurs) {
             classeUML.ajouterMembre(creerConstructeur(cons));
         }
 
@@ -50,28 +50,28 @@ public class FabriqueIntrospection {
         return new MethodeUML(nom, visibilite, typeRetour, parametres);
     }
 
-    public ConstructeurUML creerConstructeur(Constructor cons) {
+    public ConstructeurUML creerConstructeur(Constructor<?> cons) {
         String nom = cons.getName();
         String visibilite = getVisibilite(cons.getModifiers());
         ArrayList<String> parametres = getParametres(cons.getParameterTypes());
         return new ConstructeurUML(nom, visibilite, parametres);
     }
 
-    public List<RelationUML> creerRelations(Class c, Map<String, ClasseUML> classesChargees) {
+    public List<RelationUML> creerRelations(Class<?> c, Map<String, ClasseUML> classesChargees) {
         List<RelationUML> relations = new ArrayList<RelationUML>();
         ClasseUML source = classesChargees.get(c.getName());
         if (source == null) {
             return relations;
         }
 
-        Class superClasse = c.getSuperclass();
+        Class<?> superClasse = c.getSuperclass();
         if (superClasse != null && classesChargees.containsKey(superClasse.getName())) {
             ClasseUML cible = classesChargees.get(superClasse.getName());
             relations.add(new RelationUML("heritage", "1", source, cible));
         }
 
-        Class[] interfaces = c.getInterfaces();
-        for (Class iface : interfaces) {
+        Class<?>[] interfaces = c.getInterfaces();
+        for (Class<?> iface : interfaces) {
             if (classesChargees.containsKey(iface.getName())) {
                 ClasseUML cible = classesChargees.get(iface.getName());
                 relations.add(new RelationUML("implementation", "1", source, cible));
@@ -81,7 +81,7 @@ public class FabriqueIntrospection {
 
         Field[] attributs = c.getDeclaredFields();
         for (Field f : attributs) {
-            Class typeAttribut = f.getType();
+            Class<?> typeAttribut = f.getType();
             if (classesChargees.containsKey(typeAttribut.getName())) {
                 ClasseUML cible = classesChargees.get(typeAttribut.getName());
                 relations.add(new RelationUML("association", "0..1", source, cible));
@@ -92,7 +92,7 @@ public class FabriqueIntrospection {
         return relations;
     }
 
-    private String getTypeClasse(Class c) {
+    private String getTypeClasse(Class<?> c) {
         if (c.isInterface()) {
             return "interface";
         }
@@ -116,9 +116,9 @@ public class FabriqueIntrospection {
         return "~";
     }
 
-    private ArrayList<String> getParametres(Class[] typeParametres) {
+    private ArrayList<String> getParametres(Class<?>[] typeParametres) {
         ArrayList<String> liste = new ArrayList<String>();
-        for (Class param : typeParametres) {
+        for (Class<?> param : typeParametres) {
             liste.add(param.getName());
         }
         return liste;

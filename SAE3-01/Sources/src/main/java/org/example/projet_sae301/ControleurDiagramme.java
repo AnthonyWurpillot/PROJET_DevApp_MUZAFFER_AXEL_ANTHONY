@@ -2,20 +2,16 @@ package org.example.projet_sae301;
 
 public class ControleurDiagramme {
 
-    private VueConsole vue;
+    private ModeleDiagramme modele;
     private AnalyseurPackage analyseur;
 
-    public ControleurDiagramme() {
-        this.vue = new VueConsole();
-        this.analyseur = new AnalyseurPackage();
+    public ControleurDiagramme(ModeleDiagramme modele) {
+        this.modele = modele;
+        this.analyseur = new AnalyseurPackage(modele);
     }
     
-    public void importerPackage(){
-        //TODO
-    }
-
-    public VueConsole getVue() {
-        return vue;
+    public void importerPackage(String path) {
+        analyseur.analyserPackage(path);
     }
 
     public AnalyseurPackage getAnalyseur() {
