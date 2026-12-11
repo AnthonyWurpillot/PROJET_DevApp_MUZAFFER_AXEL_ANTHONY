@@ -13,6 +13,18 @@ public class VueConsole implements Observateur {
 
         for (ClasseUML classe : modele.getClasses()) {
             System.out.println(classe.getNom());
+
+            for (MembreUML membre : classe.getMembres()) {
+                if (membre instanceof AttributUML attribut) {
+                    System.out.println("  " + attribut.getVisibilite() + " " + attribut.getType() + " " + attribut.getNom());
+                }
+                if (membre instanceof ConstructeurUML constructeur) {
+                    System.out.println("  " + constructeur.getVisibilite() + " " + constructeur.getNom());
+                }
+                if (membre instanceof MethodeUML methode) {
+                    System.out.println("  " + methode.getVisibilite() + " " + methode.getTypeRetour() + " " + methode.getNom());
+                }
+            }
         }
     }
 }

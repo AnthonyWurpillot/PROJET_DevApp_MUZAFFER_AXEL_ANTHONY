@@ -9,4 +9,12 @@ public abstract class MembreUML {
         this.nom = nom;
         this.visibilite = visibilite;
     }
+
+    public String getNom() {
+        return nom;
+    }
+
+    public String getVisibilite() {
+        return visibilite;
+    }
 }
