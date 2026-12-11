@@ -1,0 +1,13 @@
+Bilan de l'itération 1 – AnalyseurPackage
+  Travail réalisé :
+  - Parcours des dossiers pour récupérer les fichiers .class.
+  - Transformation des chemins en noms de classes Java.
+  - Chargement des classes et transmission à la fabrique.
+  - Récupération des relations UML et ajout au modèle.
+  Modifications de conception :
+
+  - Ajout de la méthode recupererFichiersClass(File dossier) : List<File> dans le diagramme de classes.
+
+  Difficultés rencontrées :
+  - Gestion des chemins et des sous-dossiers.
+  - Conversion des chemins en noms de classes.

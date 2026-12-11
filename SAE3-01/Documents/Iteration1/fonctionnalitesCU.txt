@@ -1,20 +1,18 @@
-Itération 1 – Introspection, MVC et classes UML
-
+Itération 2 – Interface graphique et manipulation du diagramme
 Fonctionnalités développées :
 
-F1 – Importation par introspection :Charger un package ou un dossier de classes compilées (.class)
- et extraire automatiquement les classes, interfaces, classes abstraites,
- attributs, constructeurs, méthodes ainsi que leurs modificateurs et leurs relations.
+F2 – Affichage du diagramme UML : Afficher les classes UML dans une interface graphique à l'aide d'un canevas permettant de visualiser le diagramme.
 
-Modèle UML : Mettre en place les classes permettant de représenter les classes Java,
-leurs membres et leurs relations dans un modèle de diagramme UML.
+F3 – Déplacement des classes : Permettre à l'utilisateur de déplacer les classes sur le canevas afin d'organiser librement son diagramme.
 
 Cas d'utilisation développés :
 
-CU1 – Importer un package / dossier Java :
+CU2 – Afficher l'interface principale et le diagramme :
 
-L'utilisateur sélectionne un dossier contenant des fichiers compilés (.class).
-Le système les analyse par introspection pour extraire les classes, leurs membres et leurs liens.
+L'utilisateur ouvre l'application et accède à l'interface principale.
+Le système affiche le canevas destiné à représenter le diagramme UML et ses classes.
 
-Si le dossier est vide ou invalide, une alerte s'affiche.
+CU3 – Déplacer une classe :
 
+L'utilisateur sélectionne une classe sur le canevas et la déplace à l'emplacement souhaité.
+Le système actualise sa position dans le diagramme.

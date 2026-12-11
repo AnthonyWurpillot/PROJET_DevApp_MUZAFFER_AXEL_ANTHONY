@@ -1,0 +1,26 @@
+Itération 2 – Interface graphique et affichage du diagramme UML
+Fonctionnalités développées :
+
+F2 – Affichage du diagramme UML : Créer une zone de dessin (VueZoneDessin)
+permettant d'afficher les boîtes UML avec leurs en-têtes,
+ attributs et méthodes, ainsi que les flèches représentant l'héritage,
+ l'implémentation et les associations avec leurs cardinalités.
+
+F3 – Interface graphique et synchronisation :
+ Créer les vues principales (VueFenetrePrincipale et VueExplorateur)
+ et mettre en place le patron Observateur (Sujet / Observateur)
+ pour synchroniser automatiquement le modèle avec les vues.
+
+Cas d'utilisation développés :
+
+CU2 – Afficher l'interface principale et le diagramme :
+
+L'utilisateur ouvre l'application et accède à l'interface principale.
+ Le système affiche les classes et leurs relations UML dans la zone de dessin,
+  ainsi que l'explorateur.
+
+CU3 – Synchroniser le modèle et les vues :
+
+Lorsque le modèle est modifié,
+ le système notifie les observateurs.
+ Les vues actualisent automatiquement leur affichage pour refléter les modifications.

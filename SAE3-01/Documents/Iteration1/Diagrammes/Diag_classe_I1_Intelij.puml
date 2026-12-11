@@ -1,0 +1,116 @@
+@startuml
+abstract class org.example.projet_sae301.MembreUML {
+# String nom
+# String visibilite
+}
+
+class org.example.projet_sae301.AnalyseurPackage {
+- FabriqueIntrospection fabrique
+- ModeleDiagramme modele
+- List<File> recupererFichiersClass(File)
++ ModeleDiagramme analyserPackage(String)
+}
+
+
+class org.example.projet_sae301.ModeleDiagramme {
+- ArrayList<ClasseUML> classes
+- ArrayList<RelationUML> relations
+- ArrayList<Observateur> observateurs
++ void ajouterClasse(ClasseUML)
++ void ajouterRelation(RelationUML)
++ void ajouterObservateur(Observateur)
++ void supprimerObservateur(Observateur)
++ void notifierObservateurs()
++ ArrayList<ClasseUML> getClasses()
++ ArrayList<RelationUML> getRelations()
+}
+
+
+class org.example.projet_sae301.RelationUML {
+- String type
+- String cardinalite
+- ClasseUML source
+- ClasseUML cible
++ String getType()
++ String getCardinalite()
++ ClasseUML getSource()
++ ClasseUML getCible()
+}
+
+
+class org.example.projet_sae301.FabriqueIntrospection {
++ ClasseUML creerClasse(Class<?>)
++ AttributUML creerAttribut(Field)
++ MethodeUML creerMethode(Method)
++ ConstructeurUML creerConstructeur(Constructor<?>)
++ List<RelationUML> creerRelations(Class<?>,Map<String,ClasseUML>)
+- String getTypeClasse(Class<?>)
+- String getVisibilite(int)
+- ArrayList<String> getParametres(Class<?>[])
+}
+
+class org.example.projet_sae301.ConstructeurUML {
+- ArrayList<String> parametres
++ ArrayList<String> getParametres()
+}
+
+
+class org.example.projet_sae301.VueConsole {
+- ModeleDiagramme modele
++ void actualiser(Sujet)
+}
+
+
+class org.example.projet_sae301.AttributUML {
+- String type
++ String getType()
+}
+
+
+class org.example.projet_sae301.ControleurDiagramme {
+- ModeleDiagramme modele
+- AnalyseurPackage analyseur
++ void importerPackage(String)
++ AnalyseurPackage getAnalyseur()
+}
+
+
+interface org.example.projet_sae301.Sujet {
+~ void ajouterObservateur(Observateur)
+~ void supprimerObservateur(Observateur)
+~ void notifierObservateurs()
+}
+
+class org.example.projet_sae301.ClasseUML {
+- String nom
+- String nompackage
+- String type
+- ArrayList<MembreUML> membres
++ void ajouterMembre(MembreUML)
++ String getNom()
++ String getNompackage()
++ String getType()
++ ArrayList<MembreUML> getMembres()
+}
+
+
+class org.example.projet_sae301.MethodeUML {
+- String typeRetour
+- ArrayList<String> parametres
++ String getTypeRetour()
++ ArrayList<String> getParametres()
+}
+
+
+interface org.example.projet_sae301.Observateur {
++ void actualiser(Sujet)
+}
+
+
+
+org.example.projet_sae301.Sujet <|.. org.example.projet_sae301.ModeleDiagramme
+org.example.projet_sae301.MembreUML <|-- org.example.projet_sae301.ConstructeurUML
+org.example.projet_sae301.Observateur <|.. org.example.projet_sae301.VueConsole
+org.example.projet_sae301.MembreUML <|-- org.example.projet_sae301.AttributUML
+org.example.projet_sae301.MembreUML <|-- org.example.projet_sae301.MethodeUML
+@enduml
