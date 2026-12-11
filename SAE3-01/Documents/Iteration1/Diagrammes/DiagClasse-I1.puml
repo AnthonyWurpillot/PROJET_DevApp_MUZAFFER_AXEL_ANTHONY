@@ -49,6 +49,7 @@ class ConstructeurUML {
 
 ' Introspection
 class AnalyseurPackage {
+    - recupererFichiersClass(File dossier) : List<File>
     + analyserPackage(chemin : String) : ModeleDiagramme
 }
 
