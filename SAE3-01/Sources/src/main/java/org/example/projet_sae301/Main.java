@@ -3,6 +3,7 @@ package org.example.projet_sae301;
 import javafx.application.Application;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
+import javafx.scene.layout.BorderPane;
 import java.io.File;
 
 public class Main extends Application {
@@ -13,15 +14,21 @@ public class Main extends Application {
         ModeleDiagramme modele = new ModeleDiagramme();
 
         ControleurDiagramme ctrlDiag = new ControleurDiagramme(modele);
-        VueConsole vue = new VueConsole();
-        modele.ajouterObservateur(vue);
-        File dossier = new File("Sources/target/classes");
+        VueConsole vueConsole = new VueConsole(modele);
+        File dossier = new File("SAE3-01/Sources/target/classes");
         ctrlDiag.importerPackage(dossier.getPath());
-        vue.actualiser(modele);
-        VueExplorateur fenetre = new VueExplorateur(modele);
-        Scene scene = new Scene(fenetre, 500, 500);
+        VueExplorateur vueExplorateur = new VueExplorateur(modele);
+        VuePrincipale vuePrincipale = new VuePrincipale(modele);
+        //vuePrincipale.setStyle("-fx-border-color: black;");
+        VueZoneDessin vueZoneDessin = new VueZoneDessin(modele);
+        BorderPane bp = new BorderPane();
+        bp.setTop(vuePrincipale);
+        bp.setLeft(vueExplorateur);
+        bp.setRight(vueZoneDessin);
+        Scene scene = new Scene(bp, 1000, 600);
 
-        stage.setTitle("Générateur UML");
+
+        stage.setTitle("Générateur de diagrammes de classes UML - SAE");
         stage.setScene(scene);
         stage.show();
     }

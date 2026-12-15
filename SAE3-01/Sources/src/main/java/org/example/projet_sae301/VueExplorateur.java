@@ -1,7 +1,9 @@
 package org.example.projet_sae301;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
+import javafx.scene.layout.Priority;
 
 
 public class VueExplorateur extends VBox implements Observateur  {
@@ -16,9 +18,13 @@ public class VueExplorateur extends VBox implements Observateur  {
         getChildren().add(new Label("Classes"));
         getChildren().add(listeClasses);
 
+        VBox.setVgrow(listeClasses, Priority.ALWAYS);
+        listeClasses.setMaxWidth(Double.MAX_VALUE);
+
         modele.ajouterObservateur(this);
         actualiser(modele);
     }
+
     @Override
     public void actualiser(Sujet s) {
         listeClasses.getItems().clear();
