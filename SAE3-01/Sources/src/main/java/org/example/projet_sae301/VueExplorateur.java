@@ -1,0 +1,33 @@
+package org.example.projet_sae301;
+import javafx.scene.control.Label;
+import javafx.scene.control.ListView;
+import javafx.scene.layout.VBox;
+
+
+public class VueExplorateur extends VBox implements Observateur  {
+
+    private ModeleDiagramme modele;
+    private ListView<String> listeClasses;
+
+    public VueExplorateur(ModeleDiagramme modele){
+        this.modele = modele;
+        listeClasses = new ListView<>();
+
+        getChildren().add(new Label("Classes"));
+        getChildren().add(listeClasses);
+
+        modele.ajouterObservateur(this);
+        actualiser(modele);
+    }
+    @Override
+    public void actualiser(Sujet s) {
+        listeClasses.getItems().clear();
+
+        for(ClasseUML classe : modele.getClasses()){
+            String nom = classe.getNom();
+            nom = nom.substring(nom.lastIndexOf(".")+1);
+            listeClasses.getItems().add(nom);
+        }
+
+    }
+}
