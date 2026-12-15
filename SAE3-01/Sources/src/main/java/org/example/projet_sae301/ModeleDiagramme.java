@@ -14,10 +14,12 @@ public class ModeleDiagramme implements Sujet{
 
     public void ajouterClasse(ClasseUML c) {
         classes.add(c);
+        notifierObservateurs();
     }
 
     public void ajouterRelation(RelationUML r) {
         relations.add(r);
+        notifierObservateurs();
     }
 
     public void ajouterObservateur(Observateur o) {

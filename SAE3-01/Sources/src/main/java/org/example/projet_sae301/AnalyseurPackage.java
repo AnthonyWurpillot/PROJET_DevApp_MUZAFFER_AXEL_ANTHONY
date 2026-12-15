@@ -43,7 +43,7 @@ public class AnalyseurPackage {
         return fichiers;
     }
 
-    public ModeleDiagramme analyserPackage(String chemin) {
+    public void analyserPackage(String chemin) {
 
         try {
 
@@ -100,11 +100,8 @@ public class AnalyseurPackage {
                 }
             }
 
-            return modele;
-
         } catch (Exception e) {
             System.err.println("Erreur lors de l'analyse du package !!! " + e.getMessage());
-            return null;
         }
     }
 
