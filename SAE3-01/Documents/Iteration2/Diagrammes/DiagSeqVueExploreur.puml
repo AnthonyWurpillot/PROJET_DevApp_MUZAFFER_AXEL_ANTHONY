@@ -1,0 +1,26 @@
+
+@startuml
+title DSS - Afficher les classes dans VueExplorateur
+
+actor Utilisateur
+participant "VueFenetrePrincipale" as Fenetre
+participant "ModeleDiagramme" as Modele
+participant "VueExplorateur" as Explorateur
+
+Utilisateur -> Fenetre : ouvrirApplication()
+Fenetre -> Explorateur : afficher()
+
+Modele -> Explorateur : actualiser()
+activate Explorateur
+
+Explorateur --> Modele : récupére les classes
+Modele --> Explorateur : listeClasses
+
+loop Pour chaque classe UML
+    Explorateur -> Explorateur : ajouterNomClasse()
+end
+
+Explorateur --> Fenetre : affichage actualisé
+deactivate Explorateur
+
+@enduml
