@@ -1,15 +1,26 @@
+
 @startuml
-'https://plantuml.com/sequence-diagram
+title DSS - Afficher les classes dans VueExplorateur
 
-autonumber
+actor Utilisateur
+participant "VueFenetrePrincipale" as Fenetre
+participant "ModeleDiagramme" as Modele
+participant "VueExplorateur" as Explorateur
 
-== Initialization ==
+Utilisateur -> Fenetre : ouvrirApplication()
+Fenetre -> Explorateur : afficher()
 
-Alice -> Bob: Authentication Request
-Bob --> Alice: Authentication Response
+Modele -> Explorateur : actualiser()
+activate Explorateur
 
-== Repetition ==
+Explorateur --> Modele : récupére les classes
+Modele --> Explorateur : listeClasses
 
-Alice -> Bob: Another authentication Request
-Alice <-- Bob: another authentication Response
+loop Pour chaque classe UML
+    Explorateur -> Explorateur : ajouterNomClasse()
+end
+
+Explorateur --> Fenetre : affichage actualisé
+deactivate Explorateur
+
 @enduml
