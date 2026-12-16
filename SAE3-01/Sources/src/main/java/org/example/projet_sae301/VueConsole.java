@@ -2,8 +2,10 @@ package org.example.projet_sae301;
 
 public class VueConsole implements Observateur {
     
-    public VueConsole() {
+    public VueConsole(ModeleDiagramme modele) {
         //Rien car pas de JavaFX pour l'instant
+        modele.ajouterObservateur(this);
+        actualiser(modele);
     }
     
     @Override
