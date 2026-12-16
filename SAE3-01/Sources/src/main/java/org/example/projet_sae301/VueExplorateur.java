@@ -19,7 +19,7 @@ public class VueExplorateur extends VBox implements Observateur  {
         getChildren().add(listeClasses);
         getChildren().add(messageVide);
 
-
+        //mise en page
         VBox.setVgrow(listeClasses, Priority.ALWAYS);
         listeClasses.setMaxWidth(Double.MAX_VALUE);
 

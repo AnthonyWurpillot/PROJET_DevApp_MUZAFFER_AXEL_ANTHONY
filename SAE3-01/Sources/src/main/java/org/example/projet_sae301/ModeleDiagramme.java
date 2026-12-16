@@ -4,6 +4,7 @@ import java.util.ArrayList;
 
 public class ModeleDiagramme implements Sujet{
 
+    private AnalyseurPackage analyseur = new AnalyseurPackage(this);
     private ArrayList<ClasseUML> classes = new ArrayList<>();
     private ArrayList<RelationUML> relations = new ArrayList<>();
     private ArrayList<Observateur> observateurs = new ArrayList<>();
@@ -20,6 +21,14 @@ public class ModeleDiagramme implements Sujet{
     public void ajouterRelation(RelationUML r) {
         relations.add(r);
         notifierObservateurs();
+    }
+
+    public void ajouterNouvelleClasse(String nom) {
+        ajouterClasse(new ClasseUML(nom, "", "classe", new ArrayList<>()));
+    }
+
+    public void importerPackage(String chemin) {
+        analyseur.analyserPackage(chemin);
     }
 
     public void ajouterObservateur(Observateur o) {

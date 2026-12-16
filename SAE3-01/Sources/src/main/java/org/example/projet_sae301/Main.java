@@ -12,22 +12,24 @@ public class Main extends Application {
     @Override
     public void start(Stage stage) {
 
+        File dossier = new File("SAE3-01/Sources/target/classes");
+
         ModeleDiagramme modele = new ModeleDiagramme();
 
-        ControleurDiagramme ctrlDiag = new ControleurDiagramme(modele);
         VueConsole vueConsole = new VueConsole(modele);
-        File dossier = new File("SAE3-01/Sources/target/classes");
-        ctrlDiag.importerPackage(dossier.getPath());
         VueExplorateur vueExplorateur = new VueExplorateur(modele);
-        VuePrincipale vuePrincipale = new VuePrincipale(modele, ctrlDiag);
+        VuePrincipale vuePrincipale = new VuePrincipale(modele);
         VueZoneDessin vueZoneDessin = new VueZoneDessin(modele);
+        
+        ControleurVuePrincipale ctrlVuePrincipale = new ControleurVuePrincipale(modele,vuePrincipale);
+        modele.importerPackage(dossier.getPath());
+
         BorderPane bp = new BorderPane();
         bp.setTop(vuePrincipale);
         bp.setLeft(vueExplorateur);
         bp.setCenter(vueZoneDessin);
         BorderPane.setMargin(vueZoneDessin, new Insets(0, 0, 0, 15));
         Scene scene = new Scene(bp, 1000, 600);
-
         stage.setTitle("Générateur de diagrammes de classes UML - SAE");
         stage.setScene(scene);
         stage.show();

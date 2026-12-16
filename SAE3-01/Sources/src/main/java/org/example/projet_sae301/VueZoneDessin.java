@@ -12,7 +12,7 @@ public class VueZoneDessin extends Pane implements Observateur {
 
     public VueZoneDessin(ModeleDiagramme modele) {
         this.modele = modele;
-        this.setStyle("-fx-background-color: white; -fx-border-color: black;");
+        this.setStyle("-fx-background-color: white;");
 
         modele.ajouterObservateur(this);
         actualiser(modele);
@@ -24,15 +24,15 @@ public class VueZoneDessin extends Pane implements Observateur {
 
         if (!modele.getClasses().isEmpty()) {
             // Crée et place la boîte UML de la classe choisie
-            VBox boite = creerBoiteUML(modele.getClasses().get(7));
-            VBox boite1 = creerBoiteUML(modele.getClasses().get(10));
-
-            boite.setLayoutX(50);
-            boite.setLayoutY(50);
-
-            boite1.setLayoutX(400);
-            boite1.setLayoutY(400);
-            getChildren().addAll(boite, boite1);
+            if(modele.getClasses().size()>10){
+                VBox boite = creerBoiteUML(modele.getClasses().get(7));
+                VBox boite1 = creerBoiteUML(modele.getClasses().get(10));
+                boite.setLayoutX(50);
+                boite.setLayoutY(50);
+                boite1.setLayoutX(400);
+                boite1.setLayoutY(400);
+                getChildren().addAll(boite, boite1);
+            }
         }
     }
 
