@@ -5,6 +5,7 @@ import javafx.scene.Scene;
 import javafx.stage.Stage;
 import javafx.scene.layout.BorderPane;
 import java.io.File;
+import javafx.geometry.Insets;
 
 public class Main extends Application {
 
@@ -24,9 +25,9 @@ public class Main extends Application {
         BorderPane bp = new BorderPane();
         bp.setTop(vuePrincipale);
         bp.setLeft(vueExplorateur);
-        bp.setRight(vueZoneDessin);
+        bp.setCenter(vueZoneDessin);
+        BorderPane.setMargin(vueZoneDessin, new Insets(0, 0, 0, 15));
         Scene scene = new Scene(bp, 1000, 600);
-
 
         stage.setTitle("Générateur de diagrammes de classes UML - SAE");
         stage.setScene(scene);
