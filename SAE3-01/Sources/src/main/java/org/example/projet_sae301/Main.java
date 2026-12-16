@@ -19,8 +19,7 @@ public class Main extends Application {
         File dossier = new File("SAE3-01/Sources/target/classes");
         ctrlDiag.importerPackage(dossier.getPath());
         VueExplorateur vueExplorateur = new VueExplorateur(modele);
-        VuePrincipale vuePrincipale = new VuePrincipale(modele);
-        //vuePrincipale.setStyle("-fx-border-color: black;");
+        VuePrincipale vuePrincipale = new VuePrincipale(modele, ctrlDiag);
         VueZoneDessin vueZoneDessin = new VueZoneDessin(modele);
         BorderPane bp = new BorderPane();
         bp.setTop(vuePrincipale);

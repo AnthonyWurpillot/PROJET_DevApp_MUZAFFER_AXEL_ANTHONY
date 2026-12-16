@@ -5,18 +5,33 @@ import javafx.scene.layout.HBox;
 
 public class VuePrincipale extends HBox implements Observateur {
     
-    ModeleDiagramme modele;
-    
-    public VuePrincipale(ModeleDiagramme modele) {
+    private ModeleDiagramme modele;
+    private ControleurDiagramme controleur;
+
+    public VuePrincipale(ModeleDiagramme modele, ControleurDiagramme controleur) {
+        this.controleur = controleur;
         this.modele = modele;
         modele.ajouterObservateur(this);
         actualiser(modele);
+
+
+        Button boutonImporter = new Button("Importer package");
+        Button boutonNouvelleClasse = new Button("Nouvelle classe");
+        Button boutonExporter = new Button("Exporter");
+
+        // Creer une nouvelle classe
+        boutonNouvelleClasse.setOnAction(event ->{ controleur.CreerNouvelleClasse();
+        });
+
+        getChildren().add(boutonImporter);
+        getChildren().add(boutonNouvelleClasse);
+        getChildren().add(boutonExporter);
+
+        modele.ajouterObservateur(this);
+
     }
     
     @Override
     public void actualiser(Sujet s) {
-        getChildren().add(new Button("Importer package"));
-        getChildren().add(new Button("Nouvelle classe"));
-        getChildren().add(new Button("Exporter"));
     }
 }

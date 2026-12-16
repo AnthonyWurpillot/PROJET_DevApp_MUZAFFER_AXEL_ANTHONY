@@ -1,5 +1,7 @@
 package org.example.projet_sae301;
 
+import java.util.ArrayList;
+
 public class ControleurDiagramme {
 
     private ModeleDiagramme modele;
@@ -16,5 +18,17 @@ public class ControleurDiagramme {
 
     public AnalyseurPackage getAnalyseur() {
         return analyseur;
+    }
+
+    public void CreerNouvelleClasse(){
+        ClasseUML nouvelleClasse = new ClasseUML(
+                "Nouvelle classe",
+                "",
+                "classe",
+                new ArrayList<MembreUML>()
+        );
+
+        modele.ajouterClasse(nouvelleClasse);
+
     }
 }
