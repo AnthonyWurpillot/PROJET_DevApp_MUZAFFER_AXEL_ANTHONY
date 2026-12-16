@@ -82,7 +82,7 @@ class VueExplorateur {
     + actualiser() : void
 }
 
-class ControleurDiagramme {
+class ControleurVuePrincipale {
     - analyseur : AnalyseurPackage
     + importerPackage() : void
 }
@@ -116,7 +116,7 @@ VueExplorateur ..|> Observateur
 
 ModeleDiagramme "1" --> "0..*" Observateur : observateurs
 
-ControleurDiagramme --> ModeleDiagramme : manipule
-ControleurDiagramme --> AnalyseurPackage : utilise
+ControleurVuePrincipale --> ModeleDiagramme : manipule
+ControleurVuePrincipale --> AnalyseurPackage : utilise
 
 @enduml
