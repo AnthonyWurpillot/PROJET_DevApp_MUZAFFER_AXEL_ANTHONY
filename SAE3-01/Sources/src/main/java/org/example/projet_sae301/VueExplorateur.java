@@ -31,11 +31,25 @@ public class VueExplorateur extends VBox implements Observateur  {
     public void actualiser(Sujet s) {
         listeClasses.getItems().clear();
 
-        for(ClasseUML classe : modele.getClasses()){
+        for (ClasseUML classe : modele.getClasses()) {
+
+            String type = classe.getType();
+            String prefixe = "";
+
+            if (type.equals("interface")) {
+                prefixe = "<I>";
+            } else if (type.equals("abstraite")) {
+                prefixe = "<A>";
+            } else {
+                prefixe = "<C>";
+            }
+
             String nom = classe.getNom();
-            nom = nom.substring(nom.lastIndexOf(".")+1);
-            listeClasses.getItems().add(nom);
+            nom = nom.substring(nom.lastIndexOf(".") + 1);
+
+            listeClasses.getItems().add(prefixe + "  " + nom);
         }
+
 
         if (listeClasses.getItems().isEmpty()){
             messageVide.setVisible(true);
