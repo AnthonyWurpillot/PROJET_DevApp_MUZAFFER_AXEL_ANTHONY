@@ -8,13 +8,15 @@ public class VueExplorateur extends VBox implements Observateur  {
 
     private ModeleDiagramme modele;
     private ListView<String> listeClasses;
-
+    private Label messageVide;
     public VueExplorateur(ModeleDiagramme modele){
         this.modele = modele;
         listeClasses = new ListView<>();
-
+        messageVide = new Label("Aucune classe importéé");
         getChildren().add(new Label("Classes"));
         getChildren().add(listeClasses);
+        getChildren().add(messageVide);
+
 
         modele.ajouterObservateur(this);
         actualiser(modele);
@@ -27,6 +29,12 @@ public class VueExplorateur extends VBox implements Observateur  {
             String nom = classe.getNom();
             nom = nom.substring(nom.lastIndexOf(".")+1);
             listeClasses.getItems().add(nom);
+        }
+
+        if (listeClasses.getItems().isEmpty()){
+            messageVide.setVisible(true);
+        } else {
+            messageVide.setVisible(false);
         }
 
     }
