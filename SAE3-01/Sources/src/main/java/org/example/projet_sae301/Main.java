@@ -33,6 +33,7 @@ public class Main extends Application {
         stage.setTitle("Générateur de diagrammes de classes UML - SAE");
         stage.setScene(scene);
         stage.show();
+        vueZoneDessin.dessinerRelations(); //a ce moment la, toutes les VBox ont leur vrai taille
     }
 
     public static void main(String[] args) {
