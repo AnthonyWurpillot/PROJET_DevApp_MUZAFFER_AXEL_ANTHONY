@@ -8,8 +8,6 @@ public class ClasseUML {
     private String nompackage;
     private String type;
     private ArrayList<MembreUML> membres = new ArrayList<>();
-    private double positionX;
-    private double positionY;
 
     public ClasseUML(String nom, String nompackage, String type, ArrayList<MembreUML> membres){
         this.nom = nom;
@@ -36,18 +34,5 @@ public class ClasseUML {
 
     public ArrayList<MembreUML> getMembres() {
         return membres;
-    }
-
-    public double getPositionX() {
-        return positionX;
-    }
-
-    public double getPositionY() {
-        return positionY;
-    }
-
-    public void setPosition(double x, double y) {
-        this.positionX = x;
-        this.positionY = y;
     }
 }

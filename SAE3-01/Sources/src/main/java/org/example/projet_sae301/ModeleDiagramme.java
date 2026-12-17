@@ -2,18 +2,16 @@ package org.example.projet_sae301;
 
 import java.util.ArrayList;
 
-public class ModeleDiagramme implements Sujet{
+public class ModeleDiagramme implements Sujet {
 
-    private AnalyseurPackage analyseur = new AnalyseurPackage(this);
     private ArrayList<ClasseUML> classes = new ArrayList<>();
     private ArrayList<RelationUML> relations = new ArrayList<>();
     private ArrayList<Observateur> observateurs = new ArrayList<>();
-
     private ClasseUML classeSelectionnee;
-    private ArrayList<ClasseUML> classesAffichees = new ArrayList<>();
+    private ArrayList<PositionClasse> classesAffichees = new ArrayList<>();
 
     public ModeleDiagramme() {
-        
+
     }
 
     public void ajouterClasse(ClasseUML c) {
@@ -31,6 +29,7 @@ public class ModeleDiagramme implements Sujet{
     }
 
     public void importerPackage(String chemin) {
+        AnalyseurPackage analyseur = new AnalyseurPackage(this);
         analyseur.analyserPackage(chemin);
     }
 
@@ -38,27 +37,26 @@ public class ModeleDiagramme implements Sujet{
         observateurs.add(o);
     }
 
-    public void supprimerObservateur(Observateur o){
+    public void supprimerObservateur(Observateur o) {
         observateurs.remove(o);
     }
 
-    public void notifierObservateurs(){
-        for(Observateur o : observateurs){
+    public void notifierObservateurs() {
+        for (Observateur o : observateurs) {
             o.actualiser(this);
         }
     }
-    
+
     public ArrayList<ClasseUML> getClasses() {
         return classes;
     }
-    
+
     public ArrayList<RelationUML> getRelations() {
         return relations;
     }
 
     public void setClasseSelectionnee(ClasseUML classe) {
         this.classeSelectionnee = classe;
-
     }
 
     public ClasseUML getClasseSelectionnee() {
@@ -66,15 +64,22 @@ public class ModeleDiagramme implements Sujet{
     }
 
     public void placerClasseDiagramme(ClasseUML c, double x, double y) {
-        if (!classesAffichees.contains(c)) {
-            c.setPosition(x, y);
-            classesAffichees.add(c);
+        if (!classesAfficheesContient(c)) {
+            classesAffichees.add(new PositionClasse(c, x, y));
             notifierObservateurs();
         }
     }
 
-    public ArrayList<ClasseUML> getClassesAffichees() {
-        return classesAffichees;
+    private boolean classesAfficheesContient(ClasseUML classe) {
+        for (PositionClasse position : classesAffichees) {
+            if (position.getClasse() == classe) {
+                return true;
+            }
+        }
+        return false;
     }
 
+    public ArrayList<PositionClasse> getClassesAffichees() {
+        return classesAffichees;
+    }
 }

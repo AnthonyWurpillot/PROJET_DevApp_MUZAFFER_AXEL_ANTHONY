@@ -2,25 +2,25 @@ package org.example.projet_sae301;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Line;
+import javafx.scene.shape.Polygon;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import javafx.scene.Node;
-import javafx.scene.shape.Polygon;
 
 public class VueZoneDessin extends Pane implements Observateur {
 
     private ModeleDiagramme modele;
     // Associe chaque classe affichée à sa boîte graphique VBox
     private Map<ClasseUML, VBox> boitesParClasse = new HashMap<>();
-    // Garde en mémoire les lignes tracées pour pouvoir les effacer avant de redessiner
-    private  List<Node> elementsRelations = new ArrayList<>();
+    // Garde en mémoire les lignes et symboles tracés pour pouvoir les effacer avant de redessiner
+    private List<Node> elementsRelations = new ArrayList<>();
 
     public VueZoneDessin(ModeleDiagramme modele) {
         this.modele = modele;
@@ -37,14 +37,14 @@ public class VueZoneDessin extends Pane implements Observateur {
         elementsRelations.clear();
 
         // Parcourt les classes que l'utilisateur a placées
-        for (ClasseUML classe : modele.getClassesAffichees()) {
-            ajouterClasse(classe, classe.getPositionX(), classe.getPositionY());
+        for (PositionClasse position : modele.getClassesAffichees()) {
+            ajouterClasse(position.getClasse(), position.getX(), position.getY());
         }
     }
 
-    //Ajoute uen classe a la position (x,y) et met a jour les liens
+    // Ajoute une classe à la position (x,y) et met à jour les liens
     public void ajouterClasse(ClasseUML c, double x, double y) {
-        //Evite d'ajouter 2 fois la mm classe
+        // Evite d'ajouter 2 fois la même classe
         if (boitesParClasse.containsKey(c)) {
             return;
         }
@@ -56,15 +56,14 @@ public class VueZoneDessin extends Pane implements Observateur {
         getChildren().add(boite);
         boite.applyCss();
         boite.layout(); // Force JavaFX à calculer la vraie largeur et hauteur
-        boitesParClasse.put(c, boite); // Memorise la boite
+        boitesParClasse.put(c, boite); // Mémorise la boîte
 
-        dessinerRelations(); //Met a jour les fleches auto
-
+        dessinerRelations(); // Met à jour les flèches automatiquement
     }
 
-    //trace les lignes et les symboles entre les classes actuellement affichees
+    // Trace les lignes et les symboles entre les classes actuellement affichées
     public void dessinerRelations() {
-        //supprime les anciennes lignes pour eviter les doublons
+        // Supprime les anciennes lignes pour éviter les doublons
         getChildren().removeAll(elementsRelations);
         elementsRelations.clear();
 
@@ -81,6 +80,7 @@ public class VueZoneDessin extends Pane implements Observateur {
             double h1 = source.getHeight() > 0 ? source.getHeight() : source.prefHeight(-1);
             double w2 = cible.getWidth() > 0 ? cible.getWidth() : cible.prefWidth(-1);
             double h2 = cible.getHeight() > 0 ? cible.getHeight() : cible.prefHeight(-1);
+
             // Vrais centres de chaque boîte
             double cx1 = source.getLayoutX() + w1 / 2;
             double cy1 = source.getLayoutY() + h1 / 2;
@@ -129,12 +129,12 @@ public class VueZoneDessin extends Pane implements Observateur {
             ligne.setStroke(Color.BLACK);
             ligne.setStrokeWidth(1.5);
 
-            //Pointillé si c'est une implementation d'interface
+            // Pointillé si c'est une implémentation d'interface
             if (rel.getType().equals("implementation")) {
                 ligne.getStrokeDashArray().addAll(6.0, 4.0);
             }
 
-            //Ajout de la ligne en index 0 pour qu'elle passe derriere les boites
+            // Ajout de la ligne en index 0 pour qu'elle passe derrière les boîtes
             getChildren().add(0, ligne);
             elementsRelations.add(ligne);
 
@@ -173,6 +173,7 @@ public class VueZoneDessin extends Pane implements Observateur {
             }
         }
     }
+
     public VBox creerBoiteUML(ClasseUML classe) {
         // Boîte principale avec contour noir
         VBox boite = new VBox();
