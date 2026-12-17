@@ -6,12 +6,15 @@ import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.net.URL;
+import java.net.URLClassLoader;
 
 public class AnalyseurPackage {
 
     // Attribut permettant de créer les objets UML
     private FabriqueIntrospection fabrique;
     private ModeleDiagramme modele;
+    
 
     public AnalyseurPackage(ModeleDiagramme modele) {
         this.fabrique = new FabriqueIntrospection();
@@ -43,7 +46,7 @@ public class AnalyseurPackage {
         return fichiers;
     }
 
-    public void analyserPackage(String chemin) {
+    public boolean analyserPackage(String chemin) {
 
         try {
 
@@ -55,6 +58,11 @@ public class AnalyseurPackage {
 
             // 3. Liste des classes Java récupérées
             List<Class<?>> classes = new ArrayList<>();
+
+            // -- ClassLoader (pour analyser un package hors du PATH) --
+            URL dossierUrl = dossier.toURI().toURL();
+            URLClassLoader loader = new URLClassLoader(
+                new URL[]{dossierUrl}, getClass().getClassLoader());
 
             // 4. Charger les classes java
             for (File fichier : fichiers) {
@@ -70,8 +78,8 @@ public class AnalyseurPackage {
                 // Retirer l'extension .class
                 nomClasse = nomClasse.substring(0, nomClasse.length() - 6);
 
-                // Charger la classe
-                Class<?> classe = Class.forName(nomClasse);
+                // Charger la classe | attributs
+                Class<?> classe = Class.forName(nomClasse, true, loader);
                 classes.add(classe);
             }
 
@@ -99,9 +107,13 @@ public class AnalyseurPackage {
                     modele.ajouterRelation(relation);
                 }
             }
+            
+            return true;
 
-        } catch (Exception e) {
+        } catch (Exception | LinkageError e) {
             System.err.println("Erreur lors de l'analyse du package !!! " + e.getMessage());
+            e.printStackTrace();
+            return false;
         }
     }
 

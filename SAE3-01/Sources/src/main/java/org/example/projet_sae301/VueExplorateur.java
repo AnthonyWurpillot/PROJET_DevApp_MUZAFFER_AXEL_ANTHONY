@@ -14,7 +14,7 @@ public class VueExplorateur extends VBox implements Observateur  {
     public VueExplorateur(ModeleDiagramme modele){
         this.modele = modele;
         listeClasses = new ListView<>();
-        messageVide = new Label("Aucune classe importéé");
+        messageVide = new Label("Aucune classe importée");
         getChildren().add(new Label("Classes"));
         getChildren().add(listeClasses);
         getChildren().add(messageVide);

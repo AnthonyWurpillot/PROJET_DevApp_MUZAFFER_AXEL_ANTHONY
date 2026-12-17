@@ -27,8 +27,11 @@ public class ModeleDiagramme implements Sujet{
         ajouterClasse(new ClasseUML(nom, "", "classe", new ArrayList<>()));
     }
 
-    public void importerPackage(String chemin) {
-        analyseur.analyserPackage(chemin);
+    public boolean importerPackage(String chemin) {
+        classes.clear();
+        relations.clear();
+        notifierObservateurs();
+        return analyseur.analyserPackage(chemin);
     }
 
     public void ajouterObservateur(Observateur o) {
