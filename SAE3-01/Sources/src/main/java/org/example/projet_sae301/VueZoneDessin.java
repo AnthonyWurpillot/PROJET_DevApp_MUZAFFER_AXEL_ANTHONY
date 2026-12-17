@@ -5,10 +5,20 @@ import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Line;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class VueZoneDessin extends Pane implements Observateur {
 
     private ModeleDiagramme modele;
+    // Associe chaque classe affichée à sa boîte graphique VBox
+    private Map<ClasseUML, VBox> boitesParClasse = new HashMap<>();
+    // Garde en mémoire les lignes tracées pour pouvoir les effacer avant de redessiner
+    private  List<Line> lignesAffichees = new ArrayList<>();
 
     public VueZoneDessin(ModeleDiagramme modele) {
         this.modele = modele;
@@ -21,21 +31,71 @@ public class VueZoneDessin extends Pane implements Observateur {
     @Override
     public void actualiser(Sujet s) {
         getChildren().clear(); // Efface l'ancien dessin
+        boitesParClasse.clear(); //Vide la memoire de la boite
+        lignesAffichees.clear(); // Vide la memoire des lignes
 
         if (!modele.getClasses().isEmpty()) {
             // Crée et place la boîte UML de la classe choisie
-            if(modele.getClasses().size()>10){
-                VBox boite = creerBoiteUML(modele.getClasses().get(7));
-                VBox boite1 = creerBoiteUML(modele.getClasses().get(10));
-                boite.setLayoutX(50);
-                boite.setLayoutY(50);
-                boite1.setLayoutX(400);
-                boite1.setLayoutY(400);
-                getChildren().addAll(boite, boite1);
+            if(modele.getClasses().size()>10) {
+                ajouterClasse(modele.getClasses().get(7), 50, 50);
+                ajouterClasse(modele.getClasses().get(10), 400, 400);
             }
         }
     }
 
+    //Ajoute uen classe a la position (x,y) et met a jour les liens
+    public void ajouterClasse(ClasseUML c, double x, double y) {
+        //Evite d'ajouter 2 fois la mm classe
+        if (boitesParClasse.containsKey(c)) {
+            return;
+        }
+
+        VBox boite = creerBoiteUML(c);
+        boite.setLayoutX(x);
+        boite.setLayoutY(y);
+
+        getChildren().add(boite);
+        boitesParClasse.put(c, boite); // Memorise la boite
+
+        dessinerRelations(); //Met a jour les fleches auto
+
+    }
+
+    //trace les lignes entre les classes actuellement affichees
+    public void dessinerRelations() {
+        //supprime les anciennes lignes pour eviter les doublons
+        getChildren().removeAll(lignesAffichees);
+        lignesAffichees.clear();
+
+        for (RelationUML rel : modele.getRelations()) {
+            VBox source = boitesParClasse.get(rel.getSource());
+            VBox cible = boitesParClasse.get(rel.getCible());
+
+            //Si l'une des deux classes n'est pas encore affichée, on passe
+            if (source == null || cible == null ) {
+                continue;
+            }
+
+            //Centre approximatif de chaque boite
+            double x1 = source.getLayoutX() + 90;
+            double y1 = source.getLayoutY() + 60;
+            double x2 = cible.getLayoutX() + 90;
+            double y2 = cible.getLayoutY() + 60;
+
+            Line ligne = new Line(x1, y1, x2, y2);
+            ligne.setStroke(Color.BLACK);
+            ligne.setStrokeWidth(1.5);
+
+            //Pointillé si c'est une implementation d'interface
+            if (rel.getType().equals("implementation")) {
+                ligne.getStrokeDashArray().addAll(6.0, 4.0);
+            }
+
+            //Ajout de la ligne en index 0 pour qu'elle passe derriere les boites
+            getChildren().add(0, ligne);
+            lignesAffichees.add(ligne);
+        }
+    }
     public VBox creerBoiteUML(ClasseUML classe) {
         // Boîte principale avec contour noir
         VBox boite = new VBox();
