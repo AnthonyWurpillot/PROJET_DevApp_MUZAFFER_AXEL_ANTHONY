@@ -6,11 +6,11 @@
 ' =========================
 
 class ModeleDiagramme {
-    - analyseur : AnalyseurPackage
     - classes : ArrayList<ClasseUML>
     - relations : ArrayList<RelationUML>
     - observateurs : ArrayList<Observateur>
-    - classesAffichees : ArrayList<ClasseUML>
+    - classeSelectionnee : ClasseUML
+    - classesAffichees : ArrayList<PositionClasse>
 
     + ajouterClasse(c : ClasseUML) : void
     + ajouterRelation(r : RelationUML) : void
@@ -19,7 +19,24 @@ class ModeleDiagramme {
     + ajouterObservateur(o : Observateur) : void
     + supprimerObservateur(o : Observateur) : void
     + notifierObservateurs() : void
-    + ajouterClasseAuDiagramme(c : ClasseUML) : void
+    + setClasseSelectionnee(classe : ClasseUML) : void
+    + getClasseSelectionnee() : ClasseUML
+    + placerClasseDiagramme(c : ClasseUML, x : double, y : double) : void
+    + classesAfficheesContient(classe : ClasseUML) : boolean
+    + getClassesAffichees() : ArrayList<PositionClasse>
+    + getClasses() : ArrayList<ClasseUML>
+    + getRelations() : ArrayList<RelationUML>
+}
+
+class PositionClasse {
+    - classe : ClasseUML
+    - x : double
+    - y : double
+
+    + PositionClasse(classe : ClasseUML, x : double, y : double)
+    + getClasse() : ClasseUML
+    + getX() : double
+    + getY() : double
 }
 
 class ClasseUML {
@@ -27,10 +44,12 @@ class ClasseUML {
     - nompackage : String
     - type : String
     - membres : ArrayList<MembreUML>
-    - x : double
-    - y : double
-    + ajouterMembre(membre : MembreUML) : void
 
+    + ajouterMembre(membre : MembreUML) : void
+    + getNom() : String
+    + getNompackage() : String
+    + getType() : String
+    + getMembres() : ArrayList<MembreUML>
 }
 
 class RelationUML {
@@ -38,36 +57,41 @@ class RelationUML {
     - cardinalite : String
     - source : ClasseUML
     - cible : ClasseUML
+
+    + getType() : String
+    + getCardinalite() : String
+    + getSource() : ClasseUML
+    + getCible() : ClasseUML
 }
 
 abstract class MembreUML {
     # nom : String
     # visibilite : String
-
 }
 
 class AttributUML {
     - type : String
-
 }
 
 class MethodeUML {
     - typeRetour : String
     - parametres : ArrayList<String>
-
 }
 
 class ConstructeurUML {
     - parametres : ArrayList<String>
 }
 
-
+' =========================
+' ANALYSE
+' =========================
 
 class AnalyseurPackage {
     - fabrique : FabriqueIntrospection
     - modele : ModeleDiagramme
-    - recupererFichiersClass(dossier : File) : List<File>
+
     + analyserPackage(chemin : String) : void
+    - recupererFichiersClass(dossier : File) : List<File>
 }
 
 class FabriqueIntrospection {
@@ -76,10 +100,11 @@ class FabriqueIntrospection {
     + creerMethode(m : Method) : MethodeUML
     + creerConstructeur(c : Constructor) : ConstructeurUML
     + creerRelations(c : Class, classesChargees : Map<String, ClasseUML>) : List<RelationUML>
-
 }
 
-
+' =========================
+' OBSERVATION
+' =========================
 
 interface Sujet {
     + ajouterObservateur(o : Observateur) : void
@@ -91,11 +116,16 @@ interface Observateur {
     + actualiser(s : Sujet) : void
 }
 
+' =========================
+' VUES
+' =========================
+
 class VuePrincipale {
     - modele : ModeleDiagramme
     - importer : Button
     - nouvelleClasse : Button
     - exporter : Button
+
     + getBoutonImporter() : Button
     + getBoutonNouvelleClasse() : Button
     + getBoutonExporter() : Button
@@ -105,32 +135,29 @@ class VueExplorateur {
     - modele : ModeleDiagramme
     - listeClasses : ListView<String>
     - messageVide : Label
+
     + actualiser(s : Sujet) : void
     + getClasseSelectionnee() : ClasseUML
 }
 
 class VueZoneDessin {
     - modele : ModeleDiagramme
+    - boitesParClasse : Map<ClasseUML, VBox>
+    - lignesAffichees : List<Line>
+
     + actualiser(s : Sujet) : void
     + creerBoiteUML(c : ClasseUML) : VBox
-    + ajouterClasse(c : ClasseUML) : void
+    + ajouterClasse(c : ClasseUML, x : double, y : double) : void
     + dessinerRelations() : void
-    + dessinerRelation(r : RelationUML) : void
-    + afficherClasse(c : ClasseUML) : void
-    + masquerClasse(c : ClasseUML) : void
-    + afficherAttribut(c : ClasseUML, a : AttributUML) : void
-    + masquerAttribut(c : ClasseUML, a : AttributUML) : void
-    + afficherMethode(c : ClasseUML, m : MethodeUML) : void
-    + masquerMethode(c : ClasseUML, m : MethodeUML) : void
-    + creerMenuContextuelClasse(c : ClasseUML) : ContextMenu
-    + creerMenuContextuelMembre(m : MembreUML) : ContextMenu
 }
 
 class VueConsole {
     + actualiser(s : Sujet) : void
 }
 
-
+' =========================
+' CONTROLEURS
+' =========================
 
 class ControleurVuePrincipale {
     - modele : ModeleDiagramme
@@ -139,22 +166,19 @@ class ControleurVuePrincipale {
     - vueZoneDessin : VueZoneDessin
 
     + ajouterClasseSelectionnee() : void
-    + gererClicDroitClasse(c : ClasseUML) : void
-    + gererClicDroitAttribut(c : ClasseUML, a : AttributUML) : void
-    + gererClicDroitMethode(c : ClasseUML, m : MethodeUML) : void
-    + afficherClasse(c : ClasseUML) : void
-    + masquerClasse(c : ClasseUML) : void
-    + afficherAttribut(c : ClasseUML, a : AttributUML) : void
-    + masquerAttribut(c : ClasseUML, a : AttributUML) : void
-    + afficherMethode(c : ClasseUML, m : MethodeUML) : void
-    + masquerMethode(c : ClasseUML, m : MethodeUML) : void
     + exporter() : void
 }
 
-
+' =========================
+' RELATIONS
+' =========================
 
 ModeleDiagramme "1" --> "0..*" ClasseUML
 ModeleDiagramme "1" --> "0..*" RelationUML
+ModeleDiagramme "1" --> "0..*" PositionClasse
+
+PositionClasse "0..*" --> "1" ClasseUML : classe
+
 ClasseUML "1" *-- "0..*" MembreUML
 
 MembreUML <|-- AttributUML
@@ -165,6 +189,7 @@ RelationUML --> "1" ClasseUML : source
 RelationUML --> "1" ClasseUML : cible
 
 ModeleDiagramme ..|> Sujet
+
 VuePrincipale ..|> Observateur
 VueExplorateur ..|> Observateur
 VueZoneDessin ..|> Observateur

@@ -2,13 +2,25 @@ package org.example.projet_sae301;
 
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Line;
+import javafx.scene.shape.Polygon;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 public class VueZoneDessin extends Pane implements Observateur {
 
     private ModeleDiagramme modele;
+    // Associe chaque classe affichée à sa boîte graphique VBox
+    private Map<ClasseUML, VBox> boitesParClasse = new HashMap<>();
+    // Garde en mémoire les lignes et symboles tracés pour pouvoir les effacer avant de redessiner
+    private List<Node> elementsRelations = new ArrayList<>();
 
     public VueZoneDessin(ModeleDiagramme modele) {
         this.modele = modele;
@@ -20,18 +32,144 @@ public class VueZoneDessin extends Pane implements Observateur {
 
     @Override
     public void actualiser(Sujet s) {
-        getChildren().clear(); // Efface l'ancien dessin
+        getChildren().clear();
+        boitesParClasse.clear();
+        elementsRelations.clear();
 
-        if (!modele.getClasses().isEmpty()) {
-            // Crée et place la boîte UML de la classe choisie
-            if(modele.getClasses().size()>10){
-                VBox boite = creerBoiteUML(modele.getClasses().get(7));
-                VBox boite1 = creerBoiteUML(modele.getClasses().get(10));
-                boite.setLayoutX(50);
-                boite.setLayoutY(50);
-                boite1.setLayoutX(400);
-                boite1.setLayoutY(400);
-                getChildren().addAll(boite, boite1);
+        // Parcourt les classes que l'utilisateur a placées
+        for (PositionClasse position : modele.getClassesAffichees()) {
+            ajouterClasse(position.getClasse(), position.getX(), position.getY());
+        }
+    }
+
+    // Ajoute une classe à la position (x,y) et met à jour les liens
+    public void ajouterClasse(ClasseUML c, double x, double y) {
+        // Evite d'ajouter 2 fois la même classe
+        if (boitesParClasse.containsKey(c)) {
+            return;
+        }
+
+        VBox boite = creerBoiteUML(c);
+        boite.setLayoutX(x);
+        boite.setLayoutY(y);
+
+        getChildren().add(boite);
+        boite.applyCss();
+        boite.layout(); // Force JavaFX à calculer la vraie largeur et hauteur
+        boitesParClasse.put(c, boite); // Mémorise la boîte
+
+        dessinerRelations(); // Met à jour les flèches automatiquement
+    }
+
+    // Trace les lignes et les symboles entre les classes actuellement affichées
+    public void dessinerRelations() {
+        // Supprime les anciennes lignes pour éviter les doublons
+        getChildren().removeAll(elementsRelations);
+        elementsRelations.clear();
+
+        for (RelationUML rel : modele.getRelations()) {
+            VBox source = boitesParClasse.get(rel.getSource());
+            VBox cible = boitesParClasse.get(rel.getCible());
+
+            if (source == null || cible == null) {
+                continue;
+            }
+
+            // Vraies dimensions de chaque boîte
+            double w1 = source.getWidth() > 0 ? source.getWidth() : source.prefWidth(-1);
+            double h1 = source.getHeight() > 0 ? source.getHeight() : source.prefHeight(-1);
+            double w2 = cible.getWidth() > 0 ? cible.getWidth() : cible.prefWidth(-1);
+            double h2 = cible.getHeight() > 0 ? cible.getHeight() : cible.prefHeight(-1);
+
+            // Vrais centres de chaque boîte
+            double cx1 = source.getLayoutX() + w1 / 2;
+            double cy1 = source.getLayoutY() + h1 / 2;
+            double cx2 = cible.getLayoutX() + w2 / 2;
+            double cy2 = cible.getLayoutY() + h2 / 2;
+
+            // Différence entre les deux centres
+            double dx = cx2 - cx1;
+            double dy = cy2 - cy1;
+
+            double x1, y1, x2, y2;
+
+            // Choisit les bords qui se font face (droite/gauche ou bas/haut)
+            if (Math.abs(dx) > Math.abs(dy)) {
+                if (dx > 0) {
+                    // Cible est à droite de la source
+                    x1 = source.getLayoutX() + w1;
+                    y1 = cy1;
+                    x2 = cible.getLayoutX();
+                    y2 = cy2;
+                } else {
+                    // Cible est à gauche de la source
+                    x1 = source.getLayoutX();
+                    y1 = cy1;
+                    x2 = cible.getLayoutX() + w2;
+                    y2 = cy2;
+                }
+            } else {
+                if (dy > 0) {
+                    // Cible est en dessous de la source
+                    x1 = cx1;
+                    y1 = source.getLayoutY() + h1;
+                    x2 = cx2;
+                    y2 = cible.getLayoutY();
+                } else {
+                    // Cible est au dessus de la source
+                    x1 = cx1;
+                    y1 = source.getLayoutY();
+                    x2 = cx2;
+                    y2 = cible.getLayoutY() + h2;
+                }
+            }
+
+            // 1. La ligne (du bord de la source jusqu'au bord de la cible)
+            Line ligne = new Line(x1, y1, x2, y2);
+            ligne.setStroke(Color.BLACK);
+            ligne.setStrokeWidth(1.5);
+
+            // Pointillé si c'est une implémentation d'interface
+            if (rel.getType().equals("implementation")) {
+                ligne.getStrokeDashArray().addAll(6.0, 4.0);
+            }
+
+            // Ajout de la ligne en index 0 pour qu'elle passe derrière les boîtes
+            getChildren().add(0, ligne);
+            elementsRelations.add(ligne);
+
+            // 2. La pointe de flèche (collée au bord de la cible x2, y2)
+            if (rel.getType().equals("heritage") || rel.getType().equals("implementation")) {
+                double angle = Math.atan2(y2 - y1, x2 - x1);
+                double taille = 10;
+
+                // Les deux coins arrière du triangle
+                double ax = x2 - taille * Math.cos(angle - Math.PI / 6);
+                double ay = y2 - taille * Math.sin(angle - Math.PI / 6);
+                double bx = x2 - taille * Math.cos(angle + Math.PI / 6);
+                double by = y2 - taille * Math.sin(angle + Math.PI / 6);
+
+                Polygon triangle = new Polygon(
+                        x2, y2, // pointe collée au bord de la cible
+                        ax, ay,
+                        bx, by
+                );
+                triangle.setFill(Color.WHITE);
+                triangle.setStroke(Color.BLACK);
+
+                triangle.setManaged(false);
+                getChildren().add(triangle);
+                elementsRelations.add(triangle);
+            } else if (rel.getType().equals("association")) {
+                double midX = (x1 + x2) / 2;
+                double midY = (y1 + y2) / 2;
+                Label label = new Label("0..1");
+                label.setStyle("-fx-background-color: white; -fx-padding: 1 3 1 3;");
+                label.setLayoutX(midX - 10);
+                label.setLayoutY(midY - 8);
+
+                getChildren().add(label);
+                elementsRelations.add(label);
             }
         }
     }

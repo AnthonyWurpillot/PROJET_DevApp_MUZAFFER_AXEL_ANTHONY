@@ -27,6 +27,20 @@ public class VueExplorateur extends VBox implements Observateur  {
         actualiser(modele);
     }
 
+    public ClasseUML getClasseSelectionnee() {
+        int index = listeClasses.getSelectionModel().getSelectedIndex();
+
+        if (index == -1) {
+            return null;
+        }
+
+        return modele.getClasses().get(index);
+    }
+
+    public ListView<String> getListeClasses() {
+        return listeClasses;
+    }
+
     @Override
     public void actualiser(Sujet s) {
         listeClasses.getItems().clear();

@@ -22,6 +22,12 @@ public class Main extends Application {
         VueZoneDessin vueZoneDessin = new VueZoneDessin(modele);
         
         ControleurVuePrincipale ctrlVuePrincipale = new ControleurVuePrincipale(modele,vuePrincipale);
+        ControleurExplorateur ctrlExplorateur =
+                new ControleurExplorateur(modele, vueExplorateur);
+
+        ControleurZoneDessin ctrlZoneDessin =
+                new ControleurZoneDessin(modele, vueZoneDessin);
+
         modele.importerPackage(dossier.getPath());
 
         BorderPane bp = new BorderPane();
@@ -33,6 +39,7 @@ public class Main extends Application {
         stage.setTitle("Générateur de diagrammes de classes UML - SAE");
         stage.setScene(scene);
         stage.show();
+        vueZoneDessin.dessinerRelations(); //a ce moment la, toutes les VBox ont leur vrai taille
     }
 
     public static void main(String[] args) {
