@@ -22,6 +22,12 @@ public class Main extends Application {
         VueZoneDessin vueZoneDessin = new VueZoneDessin(modele);
         
         ControleurVuePrincipale ctrlVuePrincipale = new ControleurVuePrincipale(modele,vuePrincipale);
+        ControleurExplorateur ctrlExplorateur =
+                new ControleurExplorateur(modele, vueExplorateur);
+
+        ControleurZoneDessin ctrlZoneDessin =
+                new ControleurZoneDessin(modele, vueZoneDessin);
+
         modele.importerPackage(dossier.getPath());
 
         BorderPane bp = new BorderPane();

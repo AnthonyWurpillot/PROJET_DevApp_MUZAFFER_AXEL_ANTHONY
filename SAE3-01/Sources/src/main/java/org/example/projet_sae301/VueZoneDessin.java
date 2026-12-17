@@ -32,24 +32,13 @@ public class VueZoneDessin extends Pane implements Observateur {
 
     @Override
     public void actualiser(Sujet s) {
-        getChildren().clear(); // Efface l'ancien dessin
-        boitesParClasse.clear(); //Vide la memoire de la boite
-        elementsRelations.clear(); // Vide la memoire des lignes et symboles
+        getChildren().clear();
+        boitesParClasse.clear();
+        elementsRelations.clear();
 
-        if (!modele.getClasses().isEmpty()) {
-            // Crée et place la boîte UML de la classe choisie
-            if(modele.getClasses().size()>16) {
-                // 1. Test IMPLÉMENTATION (pointillés + triangle blanc)
-                ajouterClasse(modele.getClasses().get(10), 50, 30);   // Observateur
-                ajouterClasse(modele.getClasses().get(16), 350, 220); // VueZoneDessin
-
-                // 2. Test ASSOCIATION (trait plein + "0..1")
-                ajouterClasse(modele.getClasses().get(9), 680, 220);  // ModeleDiagramme (liée à VueZoneDessin)
-
-                // 3. Test HÉRITAGE (trait plein + triangle blanc)
-                ajouterClasse(modele.getClasses().get(7), 350, 30);   // MembreUML
-                ajouterClasse(modele.getClasses().get(1), 680, 30);   // AttributUML
-            }
+        // Parcourt les classes que l'utilisateur a placées
+        for (ClasseUML classe : modele.getClassesAffichees()) {
+            ajouterClasse(classe, classe.getPositionX(), classe.getPositionY());
         }
     }
 
@@ -140,10 +129,12 @@ public class VueZoneDessin extends Pane implements Observateur {
             ligne.setStroke(Color.BLACK);
             ligne.setStrokeWidth(1.5);
 
+            //Pointillé si c'est une implementation d'interface
             if (rel.getType().equals("implementation")) {
                 ligne.getStrokeDashArray().addAll(6.0, 4.0);
             }
 
+            //Ajout de la ligne en index 0 pour qu'elle passe derriere les boites
             getChildren().add(0, ligne);
             elementsRelations.add(ligne);
 
