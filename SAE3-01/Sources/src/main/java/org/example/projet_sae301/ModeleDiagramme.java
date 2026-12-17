@@ -9,6 +9,9 @@ public class ModeleDiagramme implements Sujet{
     private ArrayList<RelationUML> relations = new ArrayList<>();
     private ArrayList<Observateur> observateurs = new ArrayList<>();
 
+    private ClasseUML classeSelectionnee;
+    private ArrayList<ClasseUML> classesAffichees = new ArrayList<>();
+
     public ModeleDiagramme() {
         
     }
@@ -52,4 +55,26 @@ public class ModeleDiagramme implements Sujet{
     public ArrayList<RelationUML> getRelations() {
         return relations;
     }
+
+    public void setClasseSelectionnee(ClasseUML classe) {
+        this.classeSelectionnee = classe;
+
+    }
+
+    public ClasseUML getClasseSelectionnee() {
+        return classeSelectionnee;
+    }
+
+    public void placerClasseDiagramme(ClasseUML c, double x, double y) {
+        if (!classesAffichees.contains(c)) {
+            c.setPosition(x, y);
+            classesAffichees.add(c);
+            notifierObservateurs();
+        }
+    }
+
+    public ArrayList<ClasseUML> getClassesAffichees() {
+        return classesAffichees;
+    }
+
 }

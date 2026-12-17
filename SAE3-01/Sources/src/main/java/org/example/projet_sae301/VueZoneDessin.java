@@ -30,17 +30,27 @@ public class VueZoneDessin extends Pane implements Observateur {
 
     @Override
     public void actualiser(Sujet s) {
-        getChildren().clear(); // Efface l'ancien dessin
-        boitesParClasse.clear(); //Vide la memoire de la boite
-        lignesAffichees.clear(); // Vide la memoire des lignes
+        getChildren().clear();
+        boitesParClasse.clear();
+        lignesAffichees.clear();
 
-        if (!modele.getClasses().isEmpty()) {
-            // Crée et place la boîte UML de la classe choisie
-            if(modele.getClasses().size()>10) {
-                ajouterClasse(modele.getClasses().get(7), 50, 50);
-                ajouterClasse(modele.getClasses().get(10), 400, 400);
-            }
+        // Parcourt les classes que l'utilisateur a placées
+        for (ClasseUML classe : modele.getClassesAffichees()) {
+
+            VBox boite = creerBoiteUML(classe);
+
+            // Récupère les coordonnées enregistrées dans le modèle
+            boite.setLayoutX(classe.getPositionX());
+            boite.setLayoutY(classe.getPositionY());
+
+            getChildren().add(boite);
+
+            // Mémorise la boîte graphique associée à la classe
+            boitesParClasse.put(classe, boite);
         }
+
+        // Dessine les relations après avoir créé toutes les boîtes
+        dessinerRelations();
     }
 
     //Ajoute uen classe a la position (x,y) et met a jour les liens
