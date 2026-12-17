@@ -35,17 +35,16 @@ public class VueZoneDessin extends Pane implements Observateur {
         lignesAffichees.clear();
 
         // Parcourt les classes que l'utilisateur a placées
-        for (ClasseUML classe : modele.getClassesAffichees()) {
+        for (PositionClasse position : modele.getClassesAffichees()) {
+
+            ClasseUML classe = position.getClasse();
 
             VBox boite = creerBoiteUML(classe);
 
-            // Récupère les coordonnées enregistrées dans le modèle
-            boite.setLayoutX(classe.getPositionX());
-            boite.setLayoutY(classe.getPositionY());
+            boite.setLayoutX(position.getX());
+            boite.setLayoutY(position.getY());
 
             getChildren().add(boite);
-
-            // Mémorise la boîte graphique associée à la classe
             boitesParClasse.put(classe, boite);
         }
 
