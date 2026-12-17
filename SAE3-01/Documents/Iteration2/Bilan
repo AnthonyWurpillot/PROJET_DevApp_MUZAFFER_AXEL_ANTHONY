@@ -1,0 +1,15 @@
+# Bilan – Itération 2
+
+## Travail réalisé (Vue Explorateur)
+J'ai développé la vue explorateur avec JavaFX (`ListView`) pour afficher les classes du modèle UML.
+
+J'ai ajouté :
+- L'affichage des noms des classes.
+- La distinction entre classes, classes abstraites et interfaces (C, A, I).
+- Un message lorsque la liste est vide.
+- L'actualisation automatique grâce au patron Observateur.
+
+## Difficultés rencontrées
+J'ai rencontré quelques difficultés avec les composants JavaFX, notamment `ListView`, et avec la compréhension du patron Observateur pour mettre à jour automatiquement l'affichage.
+
+J'ai également dû faire attention à la répartition des rôles entre le modèle, les vues et le contrôleur (MVC).

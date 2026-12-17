@@ -1,0 +1,37 @@
+# Fonctionnalités – Itération 3
+
+## Objectif général
+
+Permettre à l'utilisateur de construire et de personnaliser son diagramme UML en ajoutant des classes depuis l'explorateur, en affichant leurs relations et en contrôlant la visibilité des différents éléments.
+
+## Fonctionnalités prévues
+
+### F1 – Ajout de classes au diagramme
+- Permettre à l'utilisateur de sélectionner une classe dans l'explorateur.
+- Ajouter la classe sélectionnée dans la zone de dessin à la suite d'un clic.
+- Afficher la représentation UML de la classe dans le diagramme.
+- Éviter l'ajout multiple d'une même classe dans le diagramme.
+
+### F2 – Dessin des relations entre les classes
+- Représenter graphiquement les relations entre les classes présentes dans le diagramme.
+- Dessiner les flèches d'héritage.
+- Dessiner les flèches d'implémentation d'interfaces.
+- Dessiner les associations entre les classes.
+- Respecter les types de relations et les cardinalités définis dans le modèle.
+
+### F3 – Affichage et masquage des éléments UML
+- Ajouter un menu contextuel accessible par clic droit sur une classe.
+- Permettre d'afficher ou de masquer une classe du diagramme.
+- Ajouter un menu contextuel accessible par clic droit sur les attributs et les méthodes.
+- Permettre de masquer ou de réafficher individuellement les attributs et les méthodes d'une classe.
+
+### F4 – Synchronisation et mise à jour du diagramme
+- Mettre à jour la représentation graphique après l'ajout ou le masquage d'un élément.
+- Conserver la cohérence entre le modèle UML et les différentes vues.
+- Vérifier le bon fonctionnement des interactions entre l'explorateur et la zone de dessin.
+
+## Tests et validation
+- Vérifier l'ajout d'une classe depuis l'explorateur.
+- Vérifier le dessin des différentes relations.
+- Vérifier l'affichage et le masquage des classes, attributs et méthodes.
+- Vérifier que les modifications sont correctement répercutées dans le diagramme.

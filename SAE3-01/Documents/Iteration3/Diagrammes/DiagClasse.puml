@@ -1,0 +1,189 @@
+
+@startuml
+
+' =========================
+' MODELE
+' =========================
+
+class ModeleDiagramme {
+    - analyseur : AnalyseurPackage
+    - classes : ArrayList<ClasseUML>
+    - relations : ArrayList<RelationUML>
+    - observateurs : ArrayList<Observateur>
+    - classesAffichees : ArrayList<ClasseUML>
+
+    + ajouterClasse(c : ClasseUML) : void
+    + ajouterRelation(r : RelationUML) : void
+    + ajouterNouvelleClasse(nom : String) : void
+    + importerPackage(chemin : String) : void
+    + ajouterObservateur(o : Observateur) : void
+    + supprimerObservateur(o : Observateur) : void
+    + notifierObservateurs() : void
+    + ajouterClasseAuDiagramme(c : ClasseUML) : void
+}
+
+class ClasseUML {
+    - nom : String
+    - nompackage : String
+    - type : String
+    - membres : ArrayList<MembreUML>
+    - x : double
+    - y : double
+    + ajouterMembre(membre : MembreUML) : void
+
+}
+
+class RelationUML {
+    - type : String
+    - cardinalite : String
+    - source : ClasseUML
+    - cible : ClasseUML
+}
+
+abstract class MembreUML {
+    # nom : String
+    # visibilite : String
+
+}
+
+class AttributUML {
+    - type : String
+
+}
+
+class MethodeUML {
+    - typeRetour : String
+    - parametres : ArrayList<String>
+
+}
+
+class ConstructeurUML {
+    - parametres : ArrayList<String>
+}
+
+
+
+class AnalyseurPackage {
+    - fabrique : FabriqueIntrospection
+    - modele : ModeleDiagramme
+    - recupererFichiersClass(dossier : File) : List<File>
+    + analyserPackage(chemin : String) : void
+}
+
+class FabriqueIntrospection {
+    + creerClasse(c : Class) : ClasseUML
+    + creerAttribut(f : Field) : AttributUML
+    + creerMethode(m : Method) : MethodeUML
+    + creerConstructeur(c : Constructor) : ConstructeurUML
+    + creerRelations(c : Class, classesChargees : Map<String, ClasseUML>) : List<RelationUML>
+
+}
+
+
+
+interface Sujet {
+    + ajouterObservateur(o : Observateur) : void
+    + supprimerObservateur(o : Observateur) : void
+    + notifierObservateurs() : void
+}
+
+interface Observateur {
+    + actualiser(s : Sujet) : void
+}
+
+class VuePrincipale {
+    - modele : ModeleDiagramme
+    - importer : Button
+    - nouvelleClasse : Button
+    - exporter : Button
+    + getBoutonImporter() : Button
+    + getBoutonNouvelleClasse() : Button
+    + getBoutonExporter() : Button
+}
+
+class VueExplorateur {
+    - modele : ModeleDiagramme
+    - listeClasses : ListView<String>
+    - messageVide : Label
+    + actualiser(s : Sujet) : void
+    + getClasseSelectionnee() : ClasseUML
+}
+
+class VueZoneDessin {
+    - modele : ModeleDiagramme
+    + actualiser(s : Sujet) : void
+    + creerBoiteUML(c : ClasseUML) : VBox
+    + ajouterClasse(c : ClasseUML) : void
+    + dessinerRelations() : void
+    + dessinerRelation(r : RelationUML) : void
+    + afficherClasse(c : ClasseUML) : void
+    + masquerClasse(c : ClasseUML) : void
+    + afficherAttribut(c : ClasseUML, a : AttributUML) : void
+    + masquerAttribut(c : ClasseUML, a : AttributUML) : void
+    + afficherMethode(c : ClasseUML, m : MethodeUML) : void
+    + masquerMethode(c : ClasseUML, m : MethodeUML) : void
+    + creerMenuContextuelClasse(c : ClasseUML) : ContextMenu
+    + creerMenuContextuelMembre(m : MembreUML) : ContextMenu
+}
+
+class VueConsole {
+    + actualiser(s : Sujet) : void
+}
+
+
+
+class ControleurVuePrincipale {
+    - modele : ModeleDiagramme
+    - vuePrincipale : VuePrincipale
+    - vueExplorateur : VueExplorateur
+    - vueZoneDessin : VueZoneDessin
+
+    + ajouterClasseSelectionnee() : void
+    + gererClicDroitClasse(c : ClasseUML) : void
+    + gererClicDroitAttribut(c : ClasseUML, a : AttributUML) : void
+    + gererClicDroitMethode(c : ClasseUML, m : MethodeUML) : void
+    + afficherClasse(c : ClasseUML) : void
+    + masquerClasse(c : ClasseUML) : void
+    + afficherAttribut(c : ClasseUML, a : AttributUML) : void
+    + masquerAttribut(c : ClasseUML, a : AttributUML) : void
+    + afficherMethode(c : ClasseUML, m : MethodeUML) : void
+    + masquerMethode(c : ClasseUML, m : MethodeUML) : void
+    + exporter() : void
+}
+
+
+
+ModeleDiagramme "1" --> "0..*" ClasseUML
+ModeleDiagramme "1" --> "0..*" RelationUML
+ClasseUML "1" *-- "0..*" MembreUML
+
+MembreUML <|-- AttributUML
+MembreUML <|-- MethodeUML
+MembreUML <|-- ConstructeurUML
+
+RelationUML --> "1" ClasseUML : source
+RelationUML --> "1" ClasseUML : cible
+
+ModeleDiagramme ..|> Sujet
+VuePrincipale ..|> Observateur
+VueExplorateur ..|> Observateur
+VueZoneDessin ..|> Observateur
+VueConsole ..|> Observateur
+
+ModeleDiagramme "1" --> "0..*" Observateur
+
+AnalyseurPackage --> FabriqueIntrospection : utilise
+AnalyseurPackage --> ModeleDiagramme : alimente
+
+FabriqueIntrospection ..> ClasseUML : crée
+FabriqueIntrospection ..> AttributUML : crée
+FabriqueIntrospection ..> MethodeUML : crée
+FabriqueIntrospection ..> ConstructeurUML : crée
+FabriqueIntrospection ..> RelationUML : crée
+
+ControleurVuePrincipale --> ModeleDiagramme : manipule
+ControleurVuePrincipale --> VuePrincipale : écoute les actions
+ControleurVuePrincipale --> VueExplorateur : récupère la sélection
+ControleurVuePrincipale --> VueZoneDessin : commande l'affichage
+
+@enduml
