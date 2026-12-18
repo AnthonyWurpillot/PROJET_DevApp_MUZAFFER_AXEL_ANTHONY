@@ -1,0 +1,21 @@
+# Bilan – Itération 3
+
+### Travail réalisé
+
+- Mise en place du mécanisme de sélection d'une classe dans la `ListView` grâce à `getSelectedIndex()`.
+- Récupération de l'objet `ClasseUML` correspondant et stockage temporaire dans `ModeleDiagramme`.
+- Mise en place du système de double clic :
+sélection d'une classe dans l'explorateur, puis clic dans la zone de dessin pour la placer.
+- Récupération des coordonnées du clic avec `e.getX()` et `e.getY()`.
+- Enregistrement de la position dans le modèle avec
+`PositionClasse` et actualisation automatique de la vue grâce au pattern Observateur.
+
+Gestion de l'affichage
+
+Début de la conception d'un `GestionnaireAffichage` pour permettre de masquer ou réafficher
+les classes, leurs attributs et leurs méthodes, tout en conservant leur position dans le diagramme.
+
+Bilan
+
+Le mécanisme de sélection et de placement des classes est mis en place.
+La gestion avancée de leur visibilité reste à poursuivre.
