@@ -102,13 +102,15 @@ public class VueZoneDessin extends Pane implements Observateur {
             double cx2 = cible.getLayoutX() + w2 / 2;
             double cy2 = cible.getLayoutY() + h2 / 2;
 
-            // Différence entre les deux centres
+            // Différence entre les deux centres (dx<0:cible à droite;dx>0:à gauche/dy>0:cible en bas;dy<0:en haut)
             double dx = cx2 - cx1;
             double dy = cy2 - cy1;
 
             double x1, y1, x2, y2;
 
             // Choisit les bords qui se font face (droite/gauche ou bas/haut)
+            // Si |dx| > |dy|, les bords horizontaux (droite/gauche) sont choisis
+            // Sinon, les bords verticaux (bas/haut) sont choisis
             if (Math.abs(dx) > Math.abs(dy)) {
                 if (dx > 0) {
                     // Cible est à droite de la source
