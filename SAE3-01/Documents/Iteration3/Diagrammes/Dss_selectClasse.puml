@@ -1,0 +1,23 @@
+
+@startuml
+actor Utilisateur
+participant VueExplorateur
+participant ControleurExplorateur
+participant ModeleDiagramme
+
+Utilisateur -> VueExplorateur : clic sur une classe
+
+VueExplorateur -> ControleurExplorateur : MouseClicked
+
+ControleurExplorateur -> VueExplorateur : getClasseSelectionnee()
+
+VueExplorateur -> VueExplorateur : getSelectedIndex()
+VueExplorateur -> ModeleDiagramme : getClasses()
+ModeleDiagramme --> VueExplorateur : ArrayList<ClasseUML>
+
+VueExplorateur -> VueExplorateur : get(index)
+VueExplorateur --> ControleurExplorateur : ClasseUML
+
+ControleurExplorateur -> ModeleDiagramme : setClasseSelectionnee(classe)
+
+@enduml
