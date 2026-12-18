@@ -32,9 +32,9 @@ public class VueZoneDessin extends Pane implements Observateur {
 
     @Override
     public void actualiser(Sujet s) {
-        getChildren().clear();
-        boitesParClasse.clear();
-        elementsRelations.clear();
+        getChildren().clear();//efface tout dans le pane
+        boitesParClasse.clear();//vide la hashmap qui asso chaque ClasseUML à la VBox
+        elementsRelations.clear();//vide la List<Node>
 
         // Parcourt les classes que l'utilisateur a placées
         for (PositionClasse position : modele.getClassesAffichees()) {
@@ -163,8 +163,8 @@ public class VueZoneDessin extends Pane implements Observateur {
             } else if (rel.getType().equals("association")) {
                 double midX = (x1 + x2) / 2;
                 double midY = (y1 + y2) / 2;
-                Label label = new Label("0..1");
-                label.setStyle("-fx-background-color: white; -fx-padding: 1 3 1 3;");
+                Label label = new Label("");
+                //label.setStyle("-fx-background-color: white; -fx-padding: 1 3 1 3;");
                 label.setLayoutX(midX - 10);
                 label.setLayoutY(midY - 8);
 
