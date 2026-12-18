@@ -6,10 +6,16 @@ public class PositionClasse {
     private double x;
     private double y;
 
+    private GestionnaireAffichage gestaffichage = new GestionnaireAffichage();
+
     public PositionClasse(ClasseUML classe, double x, double y) {
         this.classe = classe;
         this.x = x;
         this.y = y;
+    }
+
+    public GestionnaireAffichage getGestionnaireAffichage() {
+        return  gestaffichage;
     }
 
     public ClasseUML getClasse() {

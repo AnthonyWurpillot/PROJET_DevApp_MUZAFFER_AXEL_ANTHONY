@@ -81,6 +81,36 @@ public class ModeleDiagramme implements Sujet {
         return false;
     }
 
+    public void modifierAffichageMethodes(ClasseUML classe, boolean afficher) {
+        for (PositionClasse position : classesAffichees) {
+            if (position.getClasse() == classe) {
+                position.getGestionnaireAffichage().isAfficherMethode(afficher);
+                notifierObservateurs();
+                return;
+            }
+        }
+    }
+
+    public void modifierAffichageAttribut(ClasseUML classe, boolean afficher) {
+        for (PositionClasse position : classesAffichees) {
+            if (position.getClasse() == classe) {
+                position.getGestionnaireAffichage().isAfficherMethode(afficher);
+                notifierObservateurs();
+                return;
+            }
+        }
+    }
+
+    public void modifierAffichageClasse(ClasseUML classe, boolean afficher) {
+        for (PositionClasse position : classesAffichees) {
+            if (position.getClasse() == classe) {
+                position.getGestionnaireAffichage().isAfficherMethode(afficher);
+                notifierObservateurs();
+                return;
+            }
+        }
+    }
+
     public ArrayList<PositionClasse> getClassesAffichees() {
         return classesAffichees;
     }

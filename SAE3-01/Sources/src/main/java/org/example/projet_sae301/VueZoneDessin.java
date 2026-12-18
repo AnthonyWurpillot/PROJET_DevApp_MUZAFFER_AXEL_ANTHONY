@@ -38,14 +38,28 @@ public class VueZoneDessin extends Pane implements Observateur {
 
         // Parcourt les classes que l'utilisateur a placées
         for (PositionClasse position : modele.getClassesAffichees()) {
-            ajouterClasse(position.getClasse(), position.getX(), position.getY());
+
+            GestionnaireAffichage affichage = position.getGestionnaireAffichage();
+
+            ajouterClasse(
+                    position.getClasse(),
+                    position.getX(),
+                    position.getY(),
+                    affichage
+            );
         }
+        dessinerRelations();
+
     }
 
     // Ajoute une classe à la position (x,y) et met à jour les liens
-    public void ajouterClasse(ClasseUML c, double x, double y) {
+    public void ajouterClasse(ClasseUML c, double x, double y, GestionnaireAffichage affichage) {
         // Evite d'ajouter 2 fois la même classe
         if (boitesParClasse.containsKey(c)) {
+            return;
+        }
+
+        if (!affichage.isAfficherClasse()) {
             return;
         }
 
@@ -60,6 +74,7 @@ public class VueZoneDessin extends Pane implements Observateur {
 
         dessinerRelations(); // Met à jour les flèches automatiquement
     }
+
 
     // Trace les lignes et les symboles entre les classes actuellement affichées
     public void dessinerRelations() {
