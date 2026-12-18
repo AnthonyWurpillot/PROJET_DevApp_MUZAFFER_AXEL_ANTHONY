@@ -178,15 +178,25 @@ public class VueZoneDessin extends Pane implements Observateur {
                 getChildren().add(triangle);
                 elementsRelations.add(triangle);
             } else if (rel.getType().equals("association")) {
-                double midX = (x1 + x2) / 2;
-                double midY = (y1 + y2) / 2;
-                Label label = new Label("");
-                //label.setStyle("-fx-background-color: white; -fx-padding: 1 3 1 3;");
-                label.setLayoutX(midX - 10);
-                label.setLayoutY(midY - 8);
+                double angle = Math.atan2(y2 - y1, x2 - x1);
+                double taille = 10;
 
-                getChildren().add(label);
-                elementsRelations.add(label);
+                // Les deux bouts de la flèche ouverte (>)
+                double ax = x2 - taille * Math.cos(angle - Math.PI / 6);
+                double ay = y2 - taille * Math.sin(angle - Math.PI / 6);
+                double bx = x2 - taille * Math.cos(angle + Math.PI / 6);
+                double by = y2 - taille * Math.sin(angle + Math.PI / 6);
+
+                Line l1 = new Line(x2, y2, ax, ay);
+                Line l2 = new Line(x2, y2, bx, by);
+                l1.setStroke(Color.BLACK);
+                l2.setStroke(Color.BLACK);
+                l1.setStrokeWidth(1.5);
+                l2.setStrokeWidth(1.5);
+
+                getChildren().addAll(l1, l2);
+                elementsRelations.add(l1);
+                elementsRelations.add(l2);
             }
         }
     }
