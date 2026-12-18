@@ -1,0 +1,25 @@
+
+@startuml
+actor Utilisateur
+participant VueZoneDessin
+participant ControleurZoneDessin
+participant ModeleDiagramme
+participant PositionClasse
+
+Utilisateur -> VueZoneDessin : clic sur la zone (x, y)
+
+VueZoneDessin -> ControleurZoneDessin : MouseClicked
+
+ControleurZoneDessin -> ModeleDiagramme : getClasseSelectionnee()
+ModeleDiagramme --> ControleurZoneDessin : ClasseUML
+
+ControleurZoneDessin -> ModeleDiagramme : placerClasseDiagramme(classe, x, y)
+
+ModeleDiagramme -> PositionClasse : new PositionClasse(classe, x, y)
+ModeleDiagramme -> ModeleDiagramme : classesAffichees.add(position)
+
+ModeleDiagramme -> ModeleDiagramme : setClasseSelectionnee(null)
+
+ModeleDiagramme -> ModeleDiagramme : notifierObservateurs()
+
+@enduml
