@@ -23,3 +23,14 @@ Travail réalisé (VuePrincipale + Restructuration MVC)
 
 Difficultés : 
 - MVC, les controleurs et les vues
+
+
+Travail réalisé "VueZoneDessin"
+
+-L'affichage des classes sous forme de boîtes (VBox) avec 3 parties : nom de la classe, attributs et méthodes.
+-La distinction entre les classes et les interfaces (<<interface>>).
+-Le placement des boîtes à des positions de test pour vérifier l'affichage.
+-Le nettoyage de l'affichage à chaque mise à jour (Observateur).
+
+-Difficultés rencontrées
+J'ai rencontré quelques difficultés pour bien structurer les boîtes UML avec les VBox imbriquées et les bordures en CSS JavaFX, ainsi que pour mettre à jour proprement l'affichage sans créer de doublons.
